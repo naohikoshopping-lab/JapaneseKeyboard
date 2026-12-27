@@ -1,0 +1,563 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "reading": "ちゅうとう",
+      "surface": "柱頭",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ちゅうきゃく",
+      "surface": "柱脚",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "はいきん",
+      "surface": "配筋",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "しゅきん",
+      "surface": "主筋",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "こばり",
+      "surface": "小梁",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "おおばり",
+      "surface": "大梁",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "せんだんほきょうきん",
+      "surface": "せん断補強筋",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ていちゃくながさ",
+      "surface": "定着長さ",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "かぶりあつ",
+      "surface": "かぶり厚",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "おびきん",
+      "surface": "帯筋",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "あばらきん",
+      "surface": "あばら筋",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "てっきんけい",
+      "surface": "鉄筋径",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "よこほごう",
+      "surface": "横補剛",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "あんかーぼると",
+      "surface": "アンカーボルト",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "せつごうぶ",
+      "surface": "接合部",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "どくりつきそ",
+      "surface": "独立基礎",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "きそばり",
+      "surface": "基礎梁",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ちちゅうばり",
+      "surface": "地中梁",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "きぞんぐい",
+      "surface": "既存杭",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "にじぶざい",
+      "surface": "二次部材",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ぶざいりすと",
+      "surface": "部材リスト",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ふせず",
+      "surface": "伏図",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "じくぐみず",
+      "surface": "軸組図",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "せきさいかじゅう",
+      "surface": "積載荷重",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ふうあつりょく",
+      "surface": "風圧力",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ほゆうすいへいたいりょく",
+      "surface": "保有水平耐力",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "そうかんへんけいかく",
+      "surface": "層間変形角",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ごうせいりつ",
+      "surface": "剛性率",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "へんしんりつ",
+      "surface": "偏心率",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "けいさんるーと",
+      "surface": "計算ルート",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "だんめんさんてい",
+      "surface": "断面算定",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "おうりょくど",
+      "surface": "応力度",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ふどうちんか",
+      "surface": "不同沈下",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "いっかんけいさん",
+      "surface": "一貫計算",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "けんちくきじゅんほうしこうれい",
+      "surface": "建築基準法施行令",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "あーるしーぞう",
+      "surface": "RC造",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "えすぞう",
+      "surface": "S造",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "こうぞうせっけいいっきゅうけんちくし",
+      "surface": "構造設計一級建築士",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "あんちぐらびてぃ",
+      "surface": "Antigravity",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "あんてぃぐらびてぃ",
+      "surface": "Antigravity",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "どらきゃど",
+      "surface": "DRACAD",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "どらきゃっと",
+      "surface": "DRACAD",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "えぬばす",
+      "surface": "NBUS",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "えぬびーゆーえす",
+      "surface": "NBUS",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "どきゅわーくす",
+      "surface": "DocuWorks",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "えるえむすたじお",
+      "surface": "LM Studio",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ぎっとはぶ",
+      "surface": "GitHub",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ぐろっく",
+      "surface": "Groq",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ぶろっく",
+      "surface": "Groq",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "うぃすぱー",
+      "surface": "Whisper",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "じぇみに",
+      "surface": "Gemini",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "じぇみない",
+      "surface": "Gemini",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "えすてぃーぶりっじ",
+      "surface": "ST-Bridge",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "あーききゃど",
+      "surface": "Archicad",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "あーききゃっと",
+      "surface": "Archicad",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "こうぞうもでらー",
+      "surface": "構造モデラー",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "おるかん",
+      "surface": "オルカン",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "こどもにーさ",
+      "surface": "こどもNISA",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ふるさとのうぜい",
+      "surface": "ふるさと納税",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "まねーふぉわーど",
+      "surface": "マネーフォワード",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "とらんすくらいぶ",
+      "surface": "Transcribe",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "せいしょ",
+      "surface": "清書",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    }
+  ]
+}

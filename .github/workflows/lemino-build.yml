@@ -96,6 +96,16 @@ jobs:
             echo "KEY_PASSWORD=$KEY_PASSWORD"
           } >> local.properties
 
+      - name: Phase 2 単体テスト・IME 契約テストを実行
+        run: |
+          ./gradlew :app:testFullStandardDebugUnitTest \
+            --tests "com.kazumaproject.markdownhelperkeyboard.lemino.*" \
+            --tests "com.kazumaproject.markdownhelperkeyboard.ime_service.PreeditStateOrderingContractTest" \
+            --tests "com.kazumaproject.markdownhelperkeyboard.ime_service.ImeServiceInvariantContractTest" \
+            --tests "com.kazumaproject.markdownhelperkeyboard.ime_service.state.PreeditCompositionStateTest" \
+            --no-daemon \
+            --max-workers=2
+
       - name: Full Standard Release (arm64-v8a) をビルド
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}

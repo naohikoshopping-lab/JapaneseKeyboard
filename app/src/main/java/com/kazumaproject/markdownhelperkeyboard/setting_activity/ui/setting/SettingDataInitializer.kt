@@ -1,5 +1,6 @@
 package com.kazumaproject.markdownhelperkeyboard.setting_activity.ui.setting
 
+import com.kazumaproject.markdownhelperkeyboard.lemino.LeminoPresetDictionarySeeder
 import com.kazumaproject.markdownhelperkeyboard.repository.RomajiMapRepository
 import com.kazumaproject.markdownhelperkeyboard.repository.UserDictionaryRepository
 import com.kazumaproject.markdownhelperkeyboard.setting_activity.AppPreference
@@ -17,11 +18,14 @@ class SettingDataInitializer @Inject constructor(
     private val appPreference: AppPreference,
     private val romajiMapRepository: Lazy<RomajiMapRepository>,
     private val userDictionaryRepository: Lazy<UserDictionaryRepository>,
+    private val leminoPresetDictionarySeeder: LeminoPresetDictionarySeeder,
 ) {
     private val initializationMutex = Mutex()
 
     suspend fun initializeIfNeeded() = withContext(Dispatchers.IO) {
         initializationMutex.withLock {
+            // 既存ユーザー（初回初期化済み）にもプリセット辞書更新を届けるため先に実行する
+            leminoPresetDictionarySeeder.seedIfNeeded()
             if (appPreference.romaji_map_data_version != 0) return@withLock
 
             romajiMapRepository.get().updateDefaultMap()

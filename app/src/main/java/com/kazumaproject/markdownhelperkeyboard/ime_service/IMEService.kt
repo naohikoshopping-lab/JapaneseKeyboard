@@ -461,6 +461,8 @@ import com.kazumaproject.markdownhelperkeyboard.repository.RomajiMapRepository
 import com.kazumaproject.markdownhelperkeyboard.repository.ShortcutRepository
 import com.kazumaproject.markdownhelperkeyboard.mushroom.MushroomActivity
 import com.kazumaproject.markdownhelperkeyboard.mushroom.MushroomTarget
+import com.kazumaproject.markdownhelperkeyboard.lemino.LeminoAutoDictionaryCoordinator
+import com.kazumaproject.markdownhelperkeyboard.lemino.LeminoPresetDictionarySeeder
 import com.kazumaproject.markdownhelperkeyboard.repository.UserDictionaryRepository
 import com.kazumaproject.markdownhelperkeyboard.repository.UserTemplateRepository
 import com.kazumaproject.markdownhelperkeyboard.repository.TextMacroRepository
@@ -721,6 +723,12 @@ class IMEService : InputMethodService(), LifecycleOwner, InputConnection,
 
     @Inject
     lateinit var userDictionaryRepository: UserDictionaryRepository
+
+    @Inject
+    lateinit var leminoPresetDictionarySeeder: LeminoPresetDictionarySeeder
+
+    @Inject
+    lateinit var leminoAutoDictionaryCoordinator: LeminoAutoDictionaryCoordinator
 
     @Inject
     lateinit var userTemplateRepository: UserTemplateRepository
@@ -5838,6 +5846,10 @@ class IMEService : InputMethodService(), LifecycleOwner, InputConnection,
         }
         observeDeleteKeyFlickTargets()
         observeSumireSpecialKeyOverrides()
+        // Lemino IME: プリセット建築用語辞書をバックグラウンドで投入（未初期化時は無視）
+        if (::leminoPresetDictionarySeeder.isInitialized) {
+            ioScope.launch { leminoPresetDictionarySeeder.seedIfNeeded() }
+        }
         observeCandidateOrderOverrideSnapshot()
 
         suggestionAdapter = SuggestionAdapter().apply {
@@ -6792,6 +6804,9 @@ class IMEService : InputMethodService(), LifecycleOwner, InputConnection,
         clearEnglishCorrection()
         backspaceHistoryCoordinator.cancel()
         deletedBuffer.clear()
+        if (::leminoAutoDictionaryCoordinator.isInitialized) {
+            leminoAutoDictionaryCoordinator.onSessionReset()
+        }
         if (!restarting) resetSoftwareModifiers()
         resetEnglish12KeyShiftStates(syncPresentation = false)
         cancelMorseInputs(clearPattern = true)
@@ -9843,6 +9858,9 @@ class IMEService : InputMethodService(), LifecycleOwner, InputConnection,
         clearEnglishCorrection()
         backspaceHistoryCoordinator.cancel()
         deletedBuffer.clear()
+        if (::leminoAutoDictionaryCoordinator.isInitialized) {
+            leminoAutoDictionaryCoordinator.onSessionReset()
+        }
         resetSoftwareModifiers()
         resetEnglish12KeyShiftStates(syncPresentation = false)
         cancelMorseInputs(clearPattern = true)
@@ -38354,6 +38372,9 @@ class IMEService : InputMethodService(), LifecycleOwner, InputConnection,
     private fun isLearningWriteEnabled(): Boolean =
         isLearnDictionaryMode == true && learningStrength.isEnabled && !isPrivateMode && !learningPausedForSession && dictionaryInputConnection == null
 
+    private fun isLeminoAutoDictionaryAllowed(): Boolean =
+        isLearningWriteEnabled() && !isCurrentInputTypePasswordOrEmailForZeroQuery()
+
     private fun recordCandidateLearning(
         currentInputMode: InputMode,
         originalReading: String,
@@ -38367,6 +38388,15 @@ class IMEService : InputMethodService(), LifecycleOwner, InputConnection,
         if (currentInputMode != InputMode.ModeJapanese || !isLearningWriteEnabled()) {
             conversionLearningSession.cancel()
             return
+        }
+        // Lemino IME: Exner 風の自動辞書登録（分割確定の結合・不要文字削除後の組み立て）へ通知
+        if (::leminoAutoDictionaryCoordinator.isInitialized) {
+            leminoAutoDictionaryCoordinator.onCommit(
+                reading = segmentReading,
+                surface = output,
+                textBeforeCursor = null,
+                allowed = isLeminoAutoDictionaryAllowed(),
+            )
         }
         conversionLearningSession.beginIfNeeded(originalReading)
         conversionLearningSession.record(
@@ -42678,6 +42708,9 @@ class IMEService : InputMethodService(), LifecycleOwner, InputConnection,
     private fun handleLeftCursorMoveAction() {
         feverCursor(CursorDirection.LEFT)
         Timber.d("handleLeftCursorMoveAction: called")
+        if (::leminoAutoDictionaryCoordinator.isInitialized) {
+            leminoAutoDictionaryCoordinator.onCursorMoved()
+        }
         clearZeroQueryCommittedContext()
         clearZeroQueryAllState(refresh = false)
         sendDpadLeftIfPossible()
@@ -42685,6 +42718,9 @@ class IMEService : InputMethodService(), LifecycleOwner, InputConnection,
 
     private fun handleRightCursorMoveAction() {
         feverCursor(CursorDirection.RIGHT)
+        if (::leminoAutoDictionaryCoordinator.isInitialized) {
+            leminoAutoDictionaryCoordinator.onCursorMoved()
+        }
         clearZeroQueryCommittedContext()
         clearZeroQueryAllState(refresh = false)
         sendDpadRightIfPossible()
@@ -43023,6 +43059,12 @@ class IMEService : InputMethodService(), LifecycleOwner, InputConnection,
     private fun deleteLastGraphemeOrSelection() {
         invalidateZeroQueryForEditorMutation()
         synchronized(lastLearnedCommitGuard) { lastLearnedCommitGuard.onDeletion(1) }
+        if (::leminoAutoDictionaryCoordinator.isInitialized) {
+            leminoAutoDictionaryCoordinator.onBackspace(
+                deleteCount = 1,
+                allowed = isLeminoAutoDictionaryAllowed(),
+            )
+        }
         sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL)
         resetEditorSelectionSnapshot()
     }

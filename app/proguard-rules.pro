@@ -73,3 +73,6 @@
 
 # Pure-C++ ARM NEON JNI engine used by the offline KanaTypoCorrector.
 -keep class com.kazumaproject.markdownhelperkeyboard.kana_typo.KanaTypoNativeEngine { *; }
+
+# Lemino IME 専用パッケージ
+-keep class com.kazumaproject.markdownhelperkeyboard.lemino.** { *; }

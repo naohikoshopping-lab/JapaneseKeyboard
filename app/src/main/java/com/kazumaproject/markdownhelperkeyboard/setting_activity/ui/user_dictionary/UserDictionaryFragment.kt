@@ -30,6 +30,8 @@ import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.kazumaproject.markdownhelperkeyboard.setting_activity.AppPreference
 import com.kazumaproject.markdownhelperkeyboard.setting_activity.ui.setting.ResponsiveSettingsLayout
+import com.kazumaproject.markdownhelperkeyboard.lemino.LeminoDictionaryEntry
+import com.kazumaproject.markdownhelperkeyboard.lemino.LeminoDictionaryExchangeCodec
 import com.kazumaproject.markdownhelperkeyboard.user_dictionary.DictionaryWordInput
 import com.kazumaproject.markdownhelperkeyboard.R
 import com.kazumaproject.markdownhelperkeyboard.databinding.FragmentUserDictionaryBinding
@@ -173,13 +175,28 @@ class UserDictionaryFragment : Fragment() {
                 return
             }
             try {
-                // Convert the list of words to a plain JSON string
-                val jsonString = Gson().toJson(words)
+                // URI または拡張子が .tsv の場合は Lemino TSV 形式、それ以外は従来通りの JSON 形式で出力する
+                val isTsvExport = uri.toString().endsWith(".tsv", ignoreCase = true)
+                val outputString = if (isTsvExport) {
+                    val entries = words.map {
+                        LeminoDictionaryEntry(
+                            reading = it.reading,
+                            surface = it.word,
+                            pos = LeminoDictionaryExchangeCodec.posNameForIndex(it.posIndex),
+                            posIndex = it.posIndex,
+                            posScore = it.posScore,
+                            source = LeminoDictionaryEntry.SOURCE_USER,
+                        )
+                    }
+                    LeminoDictionaryExchangeCodec.encodeTsv(entries)
+                } else {
+                    Gson().toJson(words)
+                }
 
-                // Write the plain JSON string to the output file
+                // Write the exported string to the output file
                 requireContext().contentResolver.openFileDescriptor(uri, "w")?.use {
                     FileOutputStream(it.fileDescriptor).use { fos ->
-                        fos.write(jsonString.toByteArray(Charsets.UTF_8))
+                        fos.write(outputString.toByteArray(Charsets.UTF_8))
                     }
                 }
                 Toast.makeText(
@@ -290,23 +307,39 @@ class UserDictionaryFragment : Fragment() {
             }
 
             if (jsonString != null) {
-                // Convert the JSON string back to a list of UserWord objects
-                val type = object : TypeToken<List<UserWord>>() {}.type
-                val words: List<UserWord> = Gson().fromJson(jsonString, type)
+                // 既存の Gson 形式を優先し、失敗または空の場合は Lemino JSON / TSV 形式へフォールバックする
+                val legacyWords: List<UserWord> = runCatching {
+                    val type = object : TypeToken<List<UserWord>>() {}.type
+                    Gson().fromJson<List<UserWord>>(jsonString, type).orEmpty()
+                }.getOrDefault(emptyList())
 
-                // Insert the words into the database
-                viewModel.insertAll(words.map {
-                    UserWord(
-                        id = 0,
-                        word = it.word,
-                        reading = it.reading,
-                        posIndex = it.posIndex,
-                        posScore = it.posScore
-                    )
-                })
+                val importedWords = if (legacyWords.isNotEmpty()) {
+                    legacyWords.map {
+                        UserWord(
+                            id = 0,
+                            word = it.word,
+                            reading = it.reading,
+                            posIndex = it.posIndex,
+                            posScore = it.posScore
+                        )
+                    }
+                } else {
+                    LeminoDictionaryExchangeCodec.decodeAuto(jsonString).map { it.toUserWord() }
+                }
+
+                if (importedWords.isEmpty()) {
+                    Toast.makeText(
+                        context,
+                        "辞書エントリが見つかりませんでした",
+                        Toast.LENGTH_LONG
+                    ).show()
+                    return
+                }
+
+                viewModel.insertAll(importedWords)
                 Toast.makeText(
                     context,
-                    "${words.size} ${getString(R.string.import_text_string)}",
+                    "${importedWords.size} ${getString(R.string.import_text_string)}",
                     Toast.LENGTH_SHORT
                 ).show()
             }
