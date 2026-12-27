@@ -1,0 +1,7 @@
+// Lemino IME 専用設定（本家 Sumire のアップデート追従を容易にするため独立ファイルに分離）
+android {
+    defaultConfig {
+        // 本家 Sumire (com.kazumaproject.markdownhelperkeyboard) と共存可能なパッケージ名
+        applicationId "com.lemino.ime"
+    }
+}

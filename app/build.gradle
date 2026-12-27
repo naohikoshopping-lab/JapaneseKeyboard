@@ -2490,3 +2490,6 @@ tasks.register("verifyReleaseNotes", Exec) {
     workingDir = rootProject.projectDir
     commandLine("python3", "tools/release/update-release-notes.py", "--check")
 }
+
+// Lemino IME 専用設定を読み込む（本家アップデート追従を容易にするため分離）
+apply from: 'lemino.gradle'

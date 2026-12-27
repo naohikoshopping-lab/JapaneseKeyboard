@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lemino IME 用のセキュリティ強化マニフェスト（本家 AndroidManifest.xml を直接編集せずに適用） -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- 完全オフライン維持のため、依存ライブラリからの INTERNET 権限混入を明示的に排除 -->
+    <uses-permission
+        android:name="android.permission.INTERNET"
+        tools:node="remove" />
+
+    <application
+        android:usesCleartextTraffic="false"
+        tools:replace="android:usesCleartextTraffic" />
+
+</manifest>

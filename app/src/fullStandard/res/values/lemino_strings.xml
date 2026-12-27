@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lemino IME 用の表示名オーバーライド（本家 strings.xml への変更を避けるため独立ファイル） -->
+<resources>
+    <string name="app_name">Lemino IME</string>
+    <string name="title_activity_main">Lemino IME</string>
+</resources>

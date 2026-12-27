@@ -1,0 +1,176 @@
+name: Lemino IME Build (Full arm64)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'lemino-v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lemino-ime-build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-full-arm64:
+    name: Build & Verify Full arm64 APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      NAZUNA_MODEL_CACHE_DIR: ${{ github.workspace }}/.nazuna-model-cache
+
+    steps:
+      - name: リポジトリをチェックアウト（サブモジュール含む）
+        uses: actions/checkout@v5
+        with:
+          submodules: recursive
+
+      - name: 署名用 GitHub Secrets の必須チェック
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          missing=0
+          for name in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::必須の GitHub Secret '${name}' が設定されていません。"
+              missing=1
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then
+            echo "Settings -> Secrets and variables -> Actions で上記 4 項目を登録してから再実行してください。"
+            exit 1
+          fi
+
+      - name: JDK 17 をセットアップ
+        uses: actions/setup-java@v5
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Android SDK をセットアップ
+        uses: android-actions/setup-android@v4
+        with:
+          log-accepted-android-sdk-licenses: true
+
+      - name: Android API 37 / build-tools / NDK / CMake をインストール
+        run: sdkmanager "platforms;android-37.0" "build-tools;36.0.0" "ndk;29.0.14206865" "cmake;3.22.1"
+
+      - name: 辞書検証ツール (zstd) を確認・インストール
+        run: command -v zstd || (sudo apt-get update && sudo apt-get install -y zstd)
+
+      - name: Gradle キャッシュ
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
+      - name: Nazuna モデルキャッシュ
+        uses: actions/cache@v4
+        with:
+          path: .nazuna-model-cache
+          key: ${{ runner.os }}-nazuna-model-v1-7d0402f19eb824539d49b915a85145c5940190323a38aeaacc0dbb13d440e74b-nazuna-xsmall-q4_k_m.gguf
+
+      - name: Keystore を復元して署名設定を作成
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          KEYSTORE_PATH="$RUNNER_TEMP/lemino-release-key.jks"
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_PATH"
+          {
+            echo "# --- SigningConfig for Lemino IME CI ---"
+            echo "KEYSTORE_FILE=$KEYSTORE_PATH"
+            echo "KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD"
+            echo "KEY_ALIAS=$KEY_ALIAS"
+            echo "KEY_PASSWORD=$KEY_PASSWORD"
+          } >> local.properties
+
+      - name: Full Standard Release (arm64-v8a) をビルド
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          ./gradlew :app:assembleFullStandardRelease \
+            -PsplitApks \
+            --stacktrace \
+            --no-daemon \
+            --max-workers=2
+
+      - name: セキュリティ・権限・パッケージ名・署名・Nazuna 同梱を自動検証
+        run: |
+          set -euo pipefail
+          APK_PATH="app/build/outputs/apk/fullStandard/release/app-fullStandard-arm64-v8a-release.apk"
+          if [ ! -f "$APK_PATH" ]; then
+            echo "::error::ビルド成果物が見つかりません: $APK_PATH"
+            ls -la app/build/outputs/apk/fullStandard/release/ || true
+            exit 1
+          fi
+
+          AAPT2="$ANDROID_HOME/build-tools/36.0.0/aapt2"
+          AAPT="$ANDROID_HOME/build-tools/36.0.0/aapt"
+          APKSIGNER="$ANDROID_HOME/build-tools/36.0.0/apksigner"
+
+          echo "=== aapt2 dump permissions ==="
+          PERMS_OUT=$("$AAPT2" dump permissions "$APK_PATH")
+          echo "$PERMS_OUT"
+
+          if [ -x "$AAPT" ]; then
+            echo "=== aapt dump permissions ==="
+            "$AAPT" dump permissions "$APK_PATH"
+          fi
+
+          if echo "$PERMS_OUT" | grep -q "android.permission.INTERNET"; then
+            echo "::error::APK に android.permission.INTERNET が検出されました。ビルドを失敗させます。"
+            exit 1
+          fi
+
+          if echo "$PERMS_OUT" | grep -q "android.permission.ACCESS_NETWORK_STATE"; then
+            echo "::error::APK に android.permission.ACCESS_NETWORK_STATE が検出されました。ビルドを失敗させます。"
+            exit 1
+          fi
+
+          if ! echo "$PERMS_OUT" | grep -qx "package: com.lemino.ime"; then
+            echo "::error::パッケージ名が com.lemino.ime と一致しません。"
+            exit 1
+          fi
+
+          echo "=== apksigner verify ==="
+          "$APKSIGNER" verify --verbose "$APK_PATH"
+
+          echo "=== Nazuna モデル & libkeyboard_ai.so 同梱検証 ==="
+          python3 - "$APK_PATH" <<'PY'
+          import sys, zipfile
+          apk_path = sys.argv[1]
+          with zipfile.ZipFile(apk_path, 'r') as z:
+              names = set(z.namelist())
+              gguf = 'assets/nazuna/nazuna-xsmall-q4_k_m.gguf'
+              ai_so = 'lib/arm64-v8a/libkeyboard_ai.so'
+              assert gguf in names, f'同梱モデルが見つかりません: {gguf}'
+              assert ai_so in names, f'ネイティブAIライブラリが見つかりません: {ai_so}'
+              gguf_size = z.getinfo(gguf).file_size
+              assert gguf_size > 10_000_000, f'モデルサイズが想定より小さすぎます: {gguf_size} bytes'
+              print(f'VERIFIED_OK: {apk_path} | nazuna={gguf_size / (1024 * 1024):.1f} MiB | {ai_so} present')
+          PY
+
+      - name: 検証済み APK をアップロード
+        uses: actions/upload-artifact@v4
+        with:
+          name: lemino-ime-full-arm64-${{ github.run_number }}
+          retention-days: 30
+          if-no-files-found: error
+          path: app/build/outputs/apk/fullStandard/release/app-fullStandard-arm64-v8a-release.apk
+
+      - name: 署名情報ファイルをクリーンアップ
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/lemino-release-key.jks" local.properties
