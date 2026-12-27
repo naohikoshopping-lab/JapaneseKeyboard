@@ -463,6 +463,7 @@ import com.kazumaproject.markdownhelperkeyboard.mushroom.MushroomActivity
 import com.kazumaproject.markdownhelperkeyboard.mushroom.MushroomTarget
 import com.kazumaproject.markdownhelperkeyboard.lemino.LeminoAutoDictionaryCoordinator
 import com.kazumaproject.markdownhelperkeyboard.lemino.LeminoPresetDictionarySeeder
+import com.kazumaproject.markdownhelperkeyboard.lemino.LeminoVoiceBubbleController
 import com.kazumaproject.markdownhelperkeyboard.repository.UserDictionaryRepository
 import com.kazumaproject.markdownhelperkeyboard.repository.UserTemplateRepository
 import com.kazumaproject.markdownhelperkeyboard.repository.TextMacroRepository
@@ -729,6 +730,10 @@ class IMEService : InputMethodService(), LifecycleOwner, InputConnection,
 
     @Inject
     lateinit var leminoAutoDictionaryCoordinator: LeminoAutoDictionaryCoordinator
+
+    private val leminoVoiceBubbleController by lazy {
+        LeminoVoiceBubbleController(this) { currentInputConnection }
+    }
 
     @Inject
     lateinit var userTemplateRepository: UserTemplateRepository
@@ -6748,6 +6753,7 @@ class IMEService : InputMethodService(), LifecycleOwner, InputConnection,
             // 初回のみ実行したい他のセットアップ処理
 
             mainLayoutBinding?.let { mainView ->
+                leminoVoiceBubbleController.attach(mainView.leminoVoiceBubbleBar)
                 if (lifecycle.currentState == Lifecycle.State.CREATED) {
                     startScope(mainView)
                 } else {
@@ -6758,6 +6764,7 @@ class IMEService : InputMethodService(), LifecycleOwner, InputConnection,
         } else {
             scope.coroutineContext.cancelChildren()
             mainLayoutBinding?.let { mainView ->
+                leminoVoiceBubbleController.attach(mainView.leminoVoiceBubbleBar)
                 rebindMainKeyboardInputListeners(mainView)
                 scheduleMainKeyboardInputListenerRebind(mainView)
                 startScope(mainView)
@@ -9469,6 +9476,7 @@ class IMEService : InputMethodService(), LifecycleOwner, InputConnection,
         startComposingGuide()
         mainLayoutBinding?.keyboardTouchEffectContainer?.let { dictionaryFloats?.attach(it) }
         mainLayoutBinding?.keyboardTouchEffectContainer?.let { clipboardFloat?.attach(it) }
+        leminoVoiceBubbleController.onStartInputView()
         // A hidden input view must not carry the previous candidate-display phase into
         // the next render. The editor can restart the view without onStartInput().
         shortcutToolbarHiddenForCandidates = false
@@ -10268,6 +10276,7 @@ class IMEService : InputMethodService(), LifecycleOwner, InputConnection,
         clearZeroQueryCommittedContext()
         clearZeroQueryAllState(refresh = false)
         zeroQueryProviderHolder.release()
+        leminoVoiceBubbleController.detach()
         scope.cancel()
         ioScope.cancel()
         if (::englishEngine.isInitialized) {
@@ -10914,6 +10923,7 @@ class IMEService : InputMethodService(), LifecycleOwner, InputConnection,
 
         mainLayoutBinding?.keyboardTouchEffectContainer?.let { dictionaryFloats?.attach(it) }
         mainLayoutBinding?.keyboardTouchEffectContainer?.let { clipboardFloat?.attach(it) }
+        leminoVoiceBubbleController.onStartInputView()
         mainLayoutBinding?.root?.let { currentRoot ->
             currentRoot.post {
                 if (mainLayoutBinding?.root === currentRoot) {

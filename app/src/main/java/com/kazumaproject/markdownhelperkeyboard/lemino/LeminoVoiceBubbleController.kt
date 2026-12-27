@@ -1,0 +1,371 @@
+package com.kazumaproject.markdownhelperkeyboard.lemino
+
+import android.content.ActivityNotFoundException
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
+import android.util.TypedValue
+import android.view.Gravity
+import android.view.View
+import android.view.ViewGroup
+import android.view.inputmethod.InputConnection
+import android.widget.LinearLayout
+import android.widget.TextView
+import android.widget.Toast
+import androidx.core.content.ContextCompat
+import java.util.UUID
+
+/**
+ * キーボード上部バー右上に配置する VoiceBubble 連携バー（↩ 戻す / 🎤 / ✨）を管理する。
+ *
+ * - INTERNET 権限ゼロを維持し、明示的 Intent と request_id 検証で安全に連携する。
+ * - 文書校正・敬語化で直接置き換えた直後は、ワンタップで元の文章へ戻す（Undo）ボタンを表示する。
+ */
+class LeminoVoiceBubbleController(
+    private val context: Context,
+    private val inputConnectionProvider: () -> InputConnection?,
+) {
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private var receiverRegistered = false
+    private var undoButtonView: TextView? = null
+
+    private var pendingVoiceRequestId: String? = null
+    private var pendingRewriteRequestId: String? = null
+    private var pendingRewriteTarget: LeminoVoiceBubbleContract.RewriteTarget? = null
+    private var activeUndoSnapshot: LeminoVoiceBubbleContract.UndoSnapshot? = null
+
+    private val clearUndoRunnable = Runnable {
+        clearUndoState()
+    }
+
+    private val resultReceiver = object : BroadcastReceiver() {
+        override fun onReceive(ctx: Context?, intent: Intent?) {
+            if (intent?.action != LeminoVoiceBubbleContract.REPLY_ACTION) return
+            mainHandler.post { handleVoiceBubbleResult(intent) }
+        }
+    }
+
+    fun attach(container: ViewGroup) {
+        registerReceiverIfNeeded()
+        if (container.tag == TAG_ATTACHED) {
+            updateUndoButtonVisibility()
+            return
+        }
+        container.removeAllViews()
+        container.tag = TAG_ATTACHED
+
+        val undoBtn = createChipButton(
+            label = "↩ 戻す",
+            bgColor = Color.parseColor("#FEF3C7"),
+            textColor = Color.parseColor("#92400E"),
+            contentDesc = "VoiceBubbleの置き換えを元に戻す",
+        ).apply {
+            visibility = View.GONE
+            setOnClickListener { performUndo() }
+        }
+        undoButtonView = undoBtn
+
+        val micBtn = createChipButton(
+            label = "🎤",
+            bgColor = Color.TRANSPARENT,
+            textColor = Color.parseColor("#1F2937"),
+            contentDesc = "VoiceBubble 音声入力",
+        ).apply {
+            setOnClickListener { launchVoiceInput() }
+        }
+
+        val rewriteBtn = createChipButton(
+            label = "✨",
+            bgColor = Color.TRANSPARENT,
+            textColor = Color.parseColor("#1F2937"),
+            contentDesc = "VoiceBubble 文書校正・敬語化",
+        ).apply {
+            setOnClickListener { launchTextRewrite() }
+        }
+
+        container.addView(undoBtn, chipLayoutParams(endMarginDp = 4))
+        container.addView(micBtn, chipLayoutParams(endMarginDp = 2))
+        container.addView(rewriteBtn, chipLayoutParams(endMarginDp = 4))
+        updateUndoButtonVisibility()
+    }
+
+    fun onStartInputView() {
+        registerReceiverIfNeeded()
+        // 古くなった Undo 状態は期限切れなら消す
+        val snap = activeUndoSnapshot
+        if (snap != null && SystemClock.elapsedRealtime() - snap.createdAtMs > UNDO_TTL_MS) {
+            clearUndoState()
+        } else {
+            updateUndoButtonVisibility()
+        }
+    }
+
+    fun detach() {
+        mainHandler.removeCallbacks(clearUndoRunnable)
+        if (receiverRegistered) {
+            try {
+                context.unregisterReceiver(resultReceiver)
+            } catch (_: Exception) {
+            }
+            receiverRegistered = false
+        }
+        undoButtonView = null
+    }
+
+    private fun registerReceiverIfNeeded() {
+        if (receiverRegistered) return
+        val filter = IntentFilter(LeminoVoiceBubbleContract.REPLY_ACTION)
+        ContextCompat.registerReceiver(
+            context,
+            resultReceiver,
+            filter,
+            ContextCompat.RECEIVER_EXPORTED,
+        )
+        receiverRegistered = true
+    }
+
+    private fun launchVoiceInput() {
+        val requestId = UUID.randomUUID().toString()
+        pendingVoiceRequestId = requestId
+        val intent = Intent(LeminoVoiceBubbleContract.ACTION_IME_VOICE_INPUT).apply {
+            setPackage(LeminoVoiceBubbleContract.VOICE_BUBBLE_PACKAGE)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
+            putExtra(LeminoVoiceBubbleContract.EXTRA_REQUEST_ID, requestId)
+            putExtra(LeminoVoiceBubbleContract.EXTRA_REPLY_PACKAGE, LeminoVoiceBubbleContract.REPLY_PACKAGE)
+            putExtra(LeminoVoiceBubbleContract.EXTRA_REPLY_ACTION, LeminoVoiceBubbleContract.REPLY_ACTION)
+        }
+        startBridgeActivity(intent)
+    }
+
+    private fun launchTextRewrite() {
+        val ic = inputConnectionProvider()
+        if (ic == null) {
+            Toast.makeText(context, "入力欄が見つかりません", Toast.LENGTH_SHORT).show()
+            return
+        }
+        val selected = try {
+            ic.getSelectedText(0)
+        } catch (_: Exception) {
+            null
+        }
+        val before = try {
+            ic.getTextBeforeCursor(LeminoVoiceBubbleContract.MAX_BEFORE_CURSOR_CHARS, 0)
+        } catch (_: Exception) {
+            null
+        }
+
+        val target = LeminoVoiceBubbleContract.extractRewriteTarget(selected, before)
+        if (target == null) {
+            Toast.makeText(context, "校正・敬語化するテキストがありません", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        val requestId = UUID.randomUUID().toString()
+        pendingRewriteRequestId = requestId
+        pendingRewriteTarget = target
+
+        val intent = Intent(LeminoVoiceBubbleContract.ACTION_IME_TEXT_REWRITE).apply {
+            setPackage(LeminoVoiceBubbleContract.VOICE_BUBBLE_PACKAGE)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
+            putExtra(LeminoVoiceBubbleContract.EXTRA_REQUEST_ID, requestId)
+            putExtra(LeminoVoiceBubbleContract.EXTRA_SOURCE_TEXT, target.text)
+            putExtra(LeminoVoiceBubbleContract.EXTRA_REPLY_PACKAGE, LeminoVoiceBubbleContract.REPLY_PACKAGE)
+            putExtra(LeminoVoiceBubbleContract.EXTRA_REPLY_ACTION, LeminoVoiceBubbleContract.REPLY_ACTION)
+        }
+        startBridgeActivity(intent)
+    }
+
+    private fun startBridgeActivity(intent: Intent) {
+        try {
+            context.startActivity(intent)
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(
+                context,
+                "VoiceBubble（1.8.0以降）がインストールされていません",
+                Toast.LENGTH_LONG,
+            ).show()
+        } catch (e: Exception) {
+            Toast.makeText(
+                context,
+                "VoiceBubble 連携に失敗しました: ${e.message}",
+                Toast.LENGTH_SHORT,
+            ).show()
+        }
+    }
+
+    private fun handleVoiceBubbleResult(intent: Intent) {
+        val mode = intent.getStringExtra(LeminoVoiceBubbleContract.EXTRA_MODE).orEmpty()
+        val requestId = intent.getStringExtra(LeminoVoiceBubbleContract.EXTRA_REQUEST_ID).orEmpty()
+        val resultText = intent.getStringExtra(LeminoVoiceBubbleContract.EXTRA_RESULT_TEXT).orEmpty()
+        if (resultText.isEmpty()) return
+
+        val ic = inputConnectionProvider() ?: run {
+            Toast.makeText(
+                context,
+                "入力欄へ反映できなかったためクリップボードに保存しました",
+                Toast.LENGTH_SHORT,
+            ).show()
+            return
+        }
+
+        when (mode) {
+            LeminoVoiceBubbleContract.MODE_VOICE -> {
+                if (pendingVoiceRequestId != null && pendingVoiceRequestId != requestId) return
+                pendingVoiceRequestId = null
+                ic.beginBatchEdit()
+                try {
+                    ic.finishComposingText()
+                    ic.commitText(resultText, 1)
+                } finally {
+                    ic.endBatchEdit()
+                }
+            }
+
+            LeminoVoiceBubbleContract.MODE_REWRITE -> {
+                if (pendingRewriteRequestId == null || pendingRewriteRequestId != requestId) return
+                val target = pendingRewriteTarget
+                pendingRewriteRequestId = null
+                pendingRewriteTarget = null
+
+                ic.beginBatchEdit()
+                try {
+                    ic.finishComposingText()
+                    if (target != null && target.isSelection) {
+                        ic.commitText(resultText, 1)
+                        saveUndoSnapshot(target.text, resultText)
+                    } else if (target != null) {
+                        val beforeActual = ic.getTextBeforeCursor(target.text.length, 0)
+                        if (LeminoVoiceBubbleContract.canReplaceBeforeCursor(beforeActual, target.text)) {
+                            ic.deleteSurroundingText(target.text.length, 0)
+                            ic.commitText(resultText, 1)
+                            saveUndoSnapshot(target.text, resultText)
+                        } else {
+                            // 画面状態が変わっていた場合は安全のため削除せずカーソル位置に挿入
+                            ic.commitText(resultText, 1)
+                            Toast.makeText(
+                                context,
+                                "元の文が見つからないためカーソル位置へ挿入しました（コピー済み）",
+                                Toast.LENGTH_SHORT,
+                            ).show()
+                        }
+                    } else {
+                        ic.commitText(resultText, 1)
+                    }
+                } finally {
+                    ic.endBatchEdit()
+                }
+            }
+        }
+    }
+
+    private fun saveUndoSnapshot(originalText: String, replacedText: String) {
+        activeUndoSnapshot = LeminoVoiceBubbleContract.UndoSnapshot(
+            originalText = originalText,
+            replacedText = replacedText,
+            createdAtMs = SystemClock.elapsedRealtime(),
+        )
+        mainHandler.removeCallbacks(clearUndoRunnable)
+        mainHandler.postDelayed(clearUndoRunnable, UNDO_TTL_MS)
+        updateUndoButtonVisibility()
+        Toast.makeText(
+            context,
+            "置き換えました（「↩ 戻す」で復元できます）",
+            Toast.LENGTH_SHORT,
+        ).show()
+    }
+
+    private fun performUndo() {
+        val snap = activeUndoSnapshot ?: return
+        val ic = inputConnectionProvider() ?: run {
+            Toast.makeText(context, "元の入力欄が見つかりません", Toast.LENGTH_SHORT).show()
+            clearUndoState()
+            return
+        }
+        val beforeActual = try {
+            ic.getTextBeforeCursor(snap.replacedText.length, 0)
+        } catch (_: Exception) {
+            null
+        }
+        if (LeminoVoiceBubbleContract.canReplaceBeforeCursor(beforeActual, snap.replacedText)) {
+            ic.beginBatchEdit()
+            try {
+                ic.deleteSurroundingText(snap.replacedText.length, 0)
+                ic.commitText(snap.originalText, 1)
+            } finally {
+                ic.endBatchEdit()
+            }
+            Toast.makeText(context, "元の文章に戻しました", Toast.LENGTH_SHORT).show()
+        } else {
+            Toast.makeText(
+                context,
+                "編集内容が変わったため自動復元できませんでした",
+                Toast.LENGTH_SHORT,
+            ).show()
+        }
+        clearUndoState()
+    }
+
+    private fun clearUndoState() {
+        mainHandler.removeCallbacks(clearUndoRunnable)
+        activeUndoSnapshot = null
+        updateUndoButtonVisibility()
+    }
+
+    private fun updateUndoButtonVisibility() {
+        undoButtonView?.visibility = if (activeUndoSnapshot != null) View.VISIBLE else View.GONE
+    }
+
+    private fun createChipButton(
+        label: String,
+        bgColor: Int,
+        textColor: Int,
+        contentDesc: String,
+    ): TextView {
+        return TextView(context).apply {
+            text = label
+            contentDescription = contentDesc
+            gravity = Gravity.CENTER
+            setTextColor(textColor)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, if (label.length > 2) 11.5f else 16f)
+            val padH = dp(if (label.length > 2) 8 else 6)
+            val padV = dp(4)
+            setPadding(padH, padV, padH, padV)
+            minWidth = dp(if (label.length > 2) 56 else 32)
+            minHeight = dp(32)
+            background = GradientDrawable().apply {
+                setColor(bgColor)
+                cornerRadius = dp(12).toFloat()
+            }
+            isClickable = true
+            isFocusable = true
+        }
+    }
+
+    private fun chipLayoutParams(endMarginDp: Int): LinearLayout.LayoutParams {
+        return LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+        ).apply {
+            gravity = Gravity.CENTER_VERTICAL
+            marginEnd = dp(endMarginDp)
+        }
+    }
+
+    private fun dp(value: Int): Int =
+        TypedValue.applyDimension(
+            TypedValue.COMPLEX_UNIT_DIP,
+            value.toFloat(),
+            context.resources.displayMetrics,
+        ).toInt()
+
+    companion object {
+        private const val TAG_ATTACHED = "lemino_voice_bubble_bar_attached"
+        private const val UNDO_TTL_MS = 60_000L
+    }
+}

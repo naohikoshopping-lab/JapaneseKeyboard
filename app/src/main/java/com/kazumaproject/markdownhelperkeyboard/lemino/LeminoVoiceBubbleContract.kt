@@ -1,0 +1,104 @@
+package com.kazumaproject.markdownhelperkeyboard.lemino
+
+/**
+ * VoiceBubble（com.voicebubble.app）との Intent / Broadcast 連携契約および
+ * 対象テキスト抽出・置換安全性判定の純粋ロジック。
+ *
+ * Lemino IME 本体は INTERNET 権限ゼロを維持したまま、明示的 Intent のみで連携する。
+ */
+object LeminoVoiceBubbleContract {
+    const val VOICE_BUBBLE_PACKAGE = "com.voicebubble.app"
+    const val REPLY_PACKAGE = "com.lemino.ime"
+    const val REPLY_ACTION = "com.lemino.ime.action.VOICE_BUBBLE_RESULT"
+
+    const val ACTION_IME_VOICE_INPUT = "com.voicebubble.app.action.IME_VOICE_INPUT"
+    const val ACTION_IME_TEXT_REWRITE = "com.voicebubble.app.action.IME_TEXT_REWRITE"
+
+    const val EXTRA_REQUEST_ID = "request_id"
+    const val EXTRA_REPLY_PACKAGE = "reply_package"
+    const val EXTRA_REPLY_ACTION = "reply_action"
+    const val EXTRA_SOURCE_TEXT = "source_text"
+
+    const val EXTRA_MODE = "mode"
+    const val EXTRA_STYLE = "style"
+    const val EXTRA_RESULT_TEXT = "result_text"
+    const val EXTRA_USED_ENGINE = "used_engine"
+    const val EXTRA_FALLBACK_NOTICE = "fallback_notice"
+
+    const val MODE_VOICE = "voice"
+    const val MODE_REWRITE = "rewrite"
+
+    const val MAX_BEFORE_CURSOR_CHARS = 300
+
+    data class RewriteTarget(
+        val text: String,
+        val isSelection: Boolean,
+    )
+
+    data class UndoSnapshot(
+        val originalText: String,
+        val replacedText: String,
+        val createdAtMs: Long,
+    )
+
+    /**
+     * 選択中テキストがあればそれを最優先し、未選択時はカーソル直前の文を抽出する。
+     */
+    fun extractRewriteTarget(
+        selectedText: CharSequence?,
+        textBeforeCursor: CharSequence?,
+        maxChars: Int = MAX_BEFORE_CURSOR_CHARS,
+    ): RewriteTarget? {
+        val selected = selectedText?.toString().orEmpty()
+        if (selected.isNotBlank()) {
+            return RewriteTarget(text = selected, isSelection = true)
+        }
+        val before = textBeforeCursor?.toString().orEmpty()
+        if (before.isBlank()) return null
+
+        val sentence = extractLastSentence(before, maxChars)
+        if (sentence.isBlank()) return null
+        return RewriteTarget(text = sentence, isSelection = false)
+    }
+
+    /**
+     * カーソル直前の文字列から最後の 1 文（改行、または直前の句点「。」「！」「？」より後ろ）を取り出す。
+     * 末尾がちょうど句点の場合はその文全体を含める。
+     */
+    fun extractLastSentence(textBeforeCursor: String, maxChars: Int = MAX_BEFORE_CURSOR_CHARS): String {
+        val trimmedEnd = textBeforeCursor.trimEnd()
+        if (trimmedEnd.isEmpty()) return ""
+
+        val window = if (trimmedEnd.length > maxChars) {
+            trimmedEnd.takeLast(maxChars)
+        } else {
+            trimmedEnd
+        }
+
+        // 末尾文字を除いた範囲で、直前の文区切り（改行 / 句点 / 感嘆符 / 疑問符）を探す
+        val searchEndExclusive = (window.length - 1).coerceAtLeast(0)
+        var boundaryIndex = -1
+        for (i in searchEndExclusive - 1 downTo 0) {
+            val ch = window[i]
+            if (ch == '\n' || ch == '\r' || ch == '。' || ch == '！' || ch == '？' || ch == '!' || ch == '?') {
+                boundaryIndex = i
+                break
+            }
+        }
+        val raw = if (boundaryIndex >= 0) {
+            window.substring(boundaryIndex + 1)
+        } else {
+            window
+        }
+        return raw.trimStart()
+    }
+
+    /**
+     * カーソル直前の実際の文字列が期待テキストと一致しているときだけ削除置換を許可する。
+     */
+    fun canReplaceBeforeCursor(actualBeforeCursor: CharSequence?, expectedText: String): Boolean {
+        if (expectedText.isEmpty()) return false
+        val actual = actualBeforeCursor?.toString() ?: return false
+        return actual == expectedText
+    }
+}

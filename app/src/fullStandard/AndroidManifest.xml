@@ -8,6 +8,11 @@
         android:name="android.permission.INTERNET"
         tools:node="remove" />
 
+    <!-- VoiceBubble 連携（明示的 Intent のみ使用・通信権限ゼロ維持） -->
+    <queries>
+        <package android:name="com.voicebubble.app" />
+    </queries>
+
     <application
         android:usesCleartextTraffic="false"
         tools:replace="android:usesCleartextTraffic" />
