@@ -6753,7 +6753,7 @@ class IMEService : InputMethodService(), LifecycleOwner, InputConnection,
             // 初回のみ実行したい他のセットアップ処理
 
             mainLayoutBinding?.let { mainView ->
-                leminoVoiceBubbleController.attach(mainView.leminoVoiceBubbleBar)
+                mainView.leminoVoiceBubbleBar?.let { leminoVoiceBubbleController.attach(it) }
                 if (lifecycle.currentState == Lifecycle.State.CREATED) {
                     startScope(mainView)
                 } else {
@@ -6764,7 +6764,7 @@ class IMEService : InputMethodService(), LifecycleOwner, InputConnection,
         } else {
             scope.coroutineContext.cancelChildren()
             mainLayoutBinding?.let { mainView ->
-                leminoVoiceBubbleController.attach(mainView.leminoVoiceBubbleBar)
+                mainView.leminoVoiceBubbleBar?.let { leminoVoiceBubbleController.attach(it) }
                 rebindMainKeyboardInputListeners(mainView)
                 scheduleMainKeyboardInputListenerRebind(mainView)
                 startScope(mainView)
@@ -10923,7 +10923,6 @@ class IMEService : InputMethodService(), LifecycleOwner, InputConnection,
 
         mainLayoutBinding?.keyboardTouchEffectContainer?.let { dictionaryFloats?.attach(it) }
         mainLayoutBinding?.keyboardTouchEffectContainer?.let { clipboardFloat?.attach(it) }
-        leminoVoiceBubbleController.onStartInputView()
         mainLayoutBinding?.root?.let { currentRoot ->
             currentRoot.post {
                 if (mainLayoutBinding?.root === currentRoot) {
