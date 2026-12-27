@@ -103,8 +103,29 @@ jobs:
             --tests "com.kazumaproject.markdownhelperkeyboard.ime_service.PreeditStateOrderingContractTest" \
             --tests "com.kazumaproject.markdownhelperkeyboard.ime_service.ImeServiceInvariantContractTest" \
             --tests "com.kazumaproject.markdownhelperkeyboard.ime_service.state.PreeditCompositionStateTest" \
+            --stacktrace \
             --no-daemon \
             --max-workers=2
+
+      - name: テスト失敗時の詳細ログを表示
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import glob, xml.etree.ElementTree as ET
+          files = sorted(glob.glob('app/build/test-results/testFullStandardDebugUnitTest/TEST-*.xml'))
+          if not files:
+              print('テスト結果 XML が見つかりません（コンパイルエラー等の可能性）。')
+          for f in files:
+              root = ET.parse(f).getroot()
+              for tc in root.findall('testcase'):
+                  fail = tc.find('failure')
+                  err = tc.find('error')
+                  node = fail if fail is not None else err
+                  if node is not None:
+                      print(f"=== FAIL: {tc.attrib.get('classname')}.{tc.attrib.get('name')} ===")
+                      print((node.attrib.get('message') or '')[:500])
+                      print((node.text or '')[:1500])
+          PY
 
       - name: Full Standard Release (arm64-v8a) をビルド
         env:

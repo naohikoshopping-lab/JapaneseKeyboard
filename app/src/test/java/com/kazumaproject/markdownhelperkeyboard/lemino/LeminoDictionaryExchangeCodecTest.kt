@@ -4,11 +4,16 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import java.io.File
 
 /**
  * [LeminoDictionaryExchangeCodec] と同梱プリセット辞書 JSON の単体テスト。
  */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
 class LeminoDictionaryExchangeCodecTest {
 
     @Test
