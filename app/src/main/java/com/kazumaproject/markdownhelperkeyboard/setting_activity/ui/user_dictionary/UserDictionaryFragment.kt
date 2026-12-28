@@ -30,6 +30,7 @@ import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.kazumaproject.markdownhelperkeyboard.setting_activity.AppPreference
 import com.kazumaproject.markdownhelperkeyboard.setting_activity.ui.setting.ResponsiveSettingsLayout
+import com.kazumaproject.markdownhelperkeyboard.lemino.LeminoDictionaryDiff
 import com.kazumaproject.markdownhelperkeyboard.lemino.LeminoDictionaryEntry
 import com.kazumaproject.markdownhelperkeyboard.lemino.LeminoDictionaryExchangeCodec
 import com.kazumaproject.markdownhelperkeyboard.user_dictionary.DictionaryWordInput
@@ -129,14 +130,32 @@ class UserDictionaryFragment : Fragment() {
         }, viewLifecycleOwner, Lifecycle.State.RESUMED)
     }
 
+    private var pendingExportAsTsv: Boolean = false
+
     private fun launchExportFilePicker() {
-        val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
-            addCategory(Intent.CATEGORY_OPENABLE)
-            // Set the type to plain text and the extension to .txt
-            type = "text/plain"
-            putExtra(Intent.EXTRA_TITLE, "user_dictionary_backup.txt")
-        }
-        exportLauncher.launch(intent)
+        val items = arrayOf("JSON 形式（バックアップ）", "TSV 形式（他デバイス・PC 用）")
+        AlertDialog.Builder(requireContext())
+            .setTitle("書き出し形式を選択")
+            .setItems(items) { _, which ->
+                pendingExportAsTsv = (which == 1)
+                val defaultName = if (pendingExportAsTsv) {
+                    "lemino_dictionary.tsv"
+                } else {
+                    "user_dictionary_backup.json"
+                }
+                val mimeType = if (pendingExportAsTsv) {
+                    "text/tab-separated-values"
+                } else {
+                    "application/json"
+                }
+                val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+                    addCategory(Intent.CATEGORY_OPENABLE)
+                    type = mimeType
+                    putExtra(Intent.EXTRA_TITLE, defaultName)
+                }
+                exportLauncher.launch(intent)
+            }
+            .show()
     }
 
     private fun launchImportFilePicker() {
@@ -175,8 +194,8 @@ class UserDictionaryFragment : Fragment() {
                 return
             }
             try {
-                // URI または拡張子が .tsv の場合は Lemino TSV 形式、それ以外は従来通りの JSON 形式で出力する
-                val isTsvExport = uri.toString().endsWith(".tsv", ignoreCase = true)
+                // 選択形式または拡張子が .tsv の場合は Lemino TSV 形式、それ以外は従来通りの JSON 形式で出力する
+                val isTsvExport = pendingExportAsTsv || uri.toString().endsWith(".tsv", ignoreCase = true)
                 val outputString = if (isTsvExport) {
                     val entries = words.map {
                         LeminoDictionaryEntry(
@@ -277,8 +296,7 @@ class UserDictionaryFragment : Fragment() {
                 return
             }
 
-            viewModel.insertAll(words)
-            Toast.makeText(context, "${words.size} 件インポートしました", Toast.LENGTH_LONG).show()
+            confirmAndImportDiff(words)
         } catch (e: Exception) {
             e.printStackTrace()
             Toast.makeText(context, getString(R.string.fail_to_import_string), Toast.LENGTH_LONG).show()
@@ -336,12 +354,7 @@ class UserDictionaryFragment : Fragment() {
                     return
                 }
 
-                viewModel.insertAll(importedWords)
-                Toast.makeText(
-                    context,
-                    "${importedWords.size} ${getString(R.string.import_text_string)}",
-                    Toast.LENGTH_SHORT
-                ).show()
+                confirmAndImportDiff(importedWords)
             }
         } catch (e: Exception) {
             e.printStackTrace()
@@ -351,6 +364,35 @@ class UserDictionaryFragment : Fragment() {
                 Toast.LENGTH_LONG
             ).show()
         }
+    }
+
+    /** 既存辞書と差分比較し、未登録語のみ確認ダイアログ経由で追加する。 */
+    private fun confirmAndImportDiff(candidates: List<UserWord>) {
+        val existing = viewModel.allWords.value ?: allUserWords
+        val diff = LeminoDictionaryDiff.compute(existing, candidates)
+        if (diff.newCount == 0) {
+            Toast.makeText(
+                context,
+                "すべて登録済みのため追加はありません（重複 ${diff.duplicateCount} 件）",
+                Toast.LENGTH_LONG
+            ).show()
+            return
+        }
+
+        val message = LeminoDictionaryDiff.formatPreviewMessage(diff)
+        AlertDialog.Builder(requireContext())
+            .setTitle("差分インポートの確認")
+            .setMessage(message)
+            .setPositiveButton("追加する") { _, _ ->
+                viewModel.insertAll(diff.newWords)
+                Toast.makeText(
+                    context,
+                    "新規 ${diff.newCount} 件を追加しました（重複 ${diff.duplicateCount} 件はスキップ）",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+            .setNegativeButton(getString(R.string.cancel_string), null)
+            .show()
     }
 
     private fun setupSpinner() {

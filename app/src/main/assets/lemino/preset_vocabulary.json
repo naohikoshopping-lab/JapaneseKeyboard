@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "entries": [
     {
       "reading": "ちゅうとう",
@@ -557,6 +557,2886 @@
       "posIndex": 0,
       "posScore": 1000,
       "registeredAt": "2026-12-27T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "あいがたこう",
+      "surface": "I形鋼",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "あきすんぽう",
+      "surface": "あき寸法",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "あっしゅくきょうど",
+      "surface": "圧縮強度",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "あっしゅくきん",
+      "surface": "圧縮筋",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "あっせつ",
+      "surface": "圧接",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "あっそう",
+      "surface": "圧送",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "あついた",
+      "surface": "厚板",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "あつみつちんか",
+      "surface": "圧密沈下",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "あるかりこつざいはんのう",
+      "surface": "アルカリ骨材反応",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "いけいてっきん",
+      "surface": "異形鉄筋",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "いたあつ",
+      "surface": "板厚",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "いちじこゆうしゅうき",
+      "surface": "一次固有周期",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "いちじぶざい",
+      "surface": "一次部材",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "いっきゅうけんちくし",
+      "surface": "一級建築士",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "うけばり",
+      "surface": "受梁",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "うちだいあふらむ",
+      "surface": "内ダイアフラム",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "うちつぎ",
+      "surface": "打ち継ぎ",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "うちつぎ",
+      "surface": "打継ぎ",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "うめこみちゅうきゃく",
+      "surface": "埋め込み柱脚",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "うめこみちゅうきゃく",
+      "surface": "埋込み柱脚",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "うめもどし",
+      "surface": "埋め戻し",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "うめもどし",
+      "surface": "埋戻し",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "うらあてがね",
+      "surface": "裏当て金",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "うわきん",
+      "surface": "上筋",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "うわば",
+      "surface": "上端",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "うわばきん",
+      "surface": "上端筋",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "えいちがたこう",
+      "surface": "H形鋼",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "えすあーるしーぞう",
+      "surface": "SRC造",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "えすしーぐい",
+      "surface": "SC杭",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "えぬち",
+      "surface": "N値",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "えるがたこう",
+      "surface": "L形鋼",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "えんけいこうかん",
+      "surface": "円形鋼管",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "えんしょうぼうし",
+      "surface": "延焼防止",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "えんちょくぶれーす",
+      "surface": "鉛直ブレース",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "おうとうすぺくとる",
+      "surface": "応答スペクトル",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "おさまり",
+      "surface": "納まり",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "おりまげきん",
+      "surface": "折り曲げ筋",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "かいさき",
+      "surface": "開先",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "かいだか",
+      "surface": "階高",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "かくがたこうかん",
+      "surface": "角形鋼管",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "かくてい",
+      "surface": "拡底",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "かこう",
+      "surface": "架構",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "かさねつぎて",
+      "surface": "重ね継手",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "かしょう",
+      "surface": "（仮称）",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "かじゅうくみあわせ",
+      "surface": "荷重組み合わせ",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "かじゅうくみあわせ",
+      "surface": "荷重組合せ",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "かぜかじゅう",
+      "surface": "風荷重",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "かたこう",
+      "surface": "形鋼",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "かたもちすらぶ",
+      "surface": "片持ちスラブ",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "かたもちばり",
+      "surface": "片持ち梁",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "かたわく",
+      "surface": "型枠",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "かなばかり",
+      "surface": "矩計",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "かなばかりず",
+      "surface": "矩計図",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "かぶりあつさ",
+      "surface": "かぶり厚さ",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "かべあつ",
+      "surface": "壁厚",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "かべしきこうぞう",
+      "surface": "壁式構造",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "かんぜんとけこみようせつ",
+      "surface": "完全溶込み溶接",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "かんそうしゅうしゅく",
+      "surface": "乾燥収縮",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "がすあっせつ",
+      "surface": "ガス圧接",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "がすとえいきょうけいすう",
+      "surface": "ガスト影響係数",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "きかいしきつぎて",
+      "surface": "機械式継手",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "きかいしきていちゃく",
+      "surface": "機械式定着",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "きせいぐい",
+      "surface": "既製杭",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "きそぶせず",
+      "surface": "基礎伏図",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "きぞんふてきかく",
+      "surface": "既存不適格",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "きたがわしゃせん",
+      "surface": "北側斜線",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "きょくげんしじりょく",
+      "surface": "極限支持力",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "きょくぶざくつ",
+      "surface": "局部座屈",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "きょようおうりょくど",
+      "surface": "許容応力度",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "きょようおうりょくどとうけいさん",
+      "surface": "許容応力度等計算",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "きょようちたいりょく",
+      "surface": "許容地耐力",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "きりど",
+      "surface": "切土",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "くいきそ",
+      "surface": "杭基礎",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "くいけい",
+      "surface": "杭径",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "くいせんたん",
+      "surface": "杭先端",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "くいちょう",
+      "surface": "杭長",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "くいとう",
+      "surface": "杭頭",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "くいぶせず",
+      "surface": "杭伏図",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ぐい",
+      "surface": "杭",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "けいじょうけいすう",
+      "surface": "形状係数",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "けたゆき",
+      "surface": "桁行",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "けたゆきほうこう",
+      "surface": "桁行方向",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "けんぺいりつ",
+      "surface": "建蔽率",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "げんかいたいりょくけいさん",
+      "surface": "限界耐力計算",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "げんきょうちょうさ",
+      "surface": "現況調査",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "げんすいていすう",
+      "surface": "減衰定数",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "こうかんぐい",
+      "surface": "鋼管杭",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "こうせきそう",
+      "surface": "洪積層",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "こうぞうけいさんしょ",
+      "surface": "構造計算書",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "こうぞうけいさんてきごうせいはんてい",
+      "surface": "構造計算適合性判定",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "こうぞうず",
+      "surface": "構造図",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "こうぞうとくせいけいすう",
+      "surface": "構造特性係数",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "こうぞうとっきしようしょ",
+      "surface": "構造特記仕様書",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "こうはん",
+      "surface": "鋼板",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "こうふくきょうど",
+      "surface": "降伏強度",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "こうりょくぼると",
+      "surface": "高力ボルト",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "こていかじゅう",
+      "surface": "固定荷重",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "こゆうしゅうき",
+      "surface": "固有周期",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "こんこうぞう",
+      "surface": "混構造",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "こんわざい",
+      "surface": "混和剤",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ごういき",
+      "surface": "剛域",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ごうせいばり",
+      "surface": "合成梁",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "さいこつざい",
+      "surface": "細骨材",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "さいしょうかぶりあつ",
+      "surface": "最小かぶり厚",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "さいちょうひ",
+      "surface": "細長比",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "さしつど",
+      "surface": "砂質土",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ざくつ",
+      "surface": "座屈",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ざくつこうそくぶれーす",
+      "surface": "座屈拘束ブレース",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ざんりゅうへんけい",
+      "surface": "残留変形",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "しあげかじゅう",
+      "surface": "仕上げ荷重",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "しあつきょうど",
+      "surface": "支圧強度",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "しあつばん",
+      "surface": "支圧板",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "しぐち",
+      "surface": "仕口",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "しぐちぶ",
+      "surface": "仕口部",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "しけんぐい",
+      "surface": "試験杭",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "しこうきそく",
+      "surface": "施行規則",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "しこうれい",
+      "surface": "施行令",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "しじぐい",
+      "surface": "支持杭",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "しじそう",
+      "surface": "支持層",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "したば",
+      "surface": "下端",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "したばきん",
+      "surface": "下端筋",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "しほこう",
+      "surface": "支保工",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "しゃせんせいげん",
+      "surface": "斜線制限",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "しゅうきょくたいりょく",
+      "surface": "終局耐力",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "しゅうりょうこうさ",
+      "surface": "修了考査",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "しゅばしら",
+      "surface": "主柱",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "しんそうこんごうしょり",
+      "surface": "深層混合処理",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "しんどうとくせいけいすう",
+      "surface": "振動特性係数",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "しーがたこう",
+      "surface": "C形鋼",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "じこくれきおうとうかいせき",
+      "surface": "時刻歴応答解析",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "じしんかじゅう",
+      "surface": "地震荷重",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "じしんそうせんだんりょく",
+      "surface": "地震層せん断力",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "じっちょう",
+      "surface": "実長",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "じばんかいりょう",
+      "surface": "地盤改良",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "じばんしゅべつ",
+      "surface": "地盤種別",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "じばんぞうふくりつ",
+      "surface": "地盤増幅率",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "じゅんたいかこうぞう",
+      "surface": "準耐火構造",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "じんせい",
+      "surface": "靭性",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "すいへいしんど",
+      "surface": "水平震度",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "すいへいぶれーす",
+      "surface": "水平ブレース",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "すじかい",
+      "surface": "筋かい",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "すじかい",
+      "surface": "筋交い",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "すみだし",
+      "surface": "墨出し",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "すみにくようせつ",
+      "surface": "隅肉溶接",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "すみばしら",
+      "surface": "隅柱",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "せいしんそうち",
+      "surface": "制震装置",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "せきせつかじゅう",
+      "surface": "積雪荷重",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "せこうかくにん",
+      "surface": "施工確認",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "せっけいかぶりあつ",
+      "surface": "設計かぶり厚",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "せっけいきじゅんきょうど",
+      "surface": "設計基準強度",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "せっぱん",
+      "surface": "折板",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "せんだん",
+      "surface": "せん断",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "せんだんりょく",
+      "surface": "せん断力",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ぜいせい",
+      "surface": "脆性",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "そうかんへんい",
+      "surface": "層間変位",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "そうせんだんりょく",
+      "surface": "層せん断力",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "そくじちんか",
+      "surface": "即時沈下",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "そくどあつ",
+      "surface": "速度圧",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "そこつざい",
+      "surface": "粗骨材",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "そとだいあふらむ",
+      "surface": "外ダイアフラム",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ぞうぶんかいせき",
+      "surface": "増分解析",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "たいかこうぞう",
+      "surface": "耐火構造",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "たいしんかいしゅう",
+      "surface": "耐震改修",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "たいしんしんだん",
+      "surface": "耐震診断",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "たいしんへき",
+      "surface": "耐震壁",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "たいしんほきょう",
+      "surface": "耐震補強",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "たいりょくへき",
+      "surface": "耐力壁",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "たせつくいき",
+      "surface": "多雪区域",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "たてかた",
+      "surface": "建て方",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "たてかた",
+      "surface": "建方",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "たるき",
+      "surface": "垂木",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "だいきぼしゅうぜん",
+      "surface": "大規模修繕",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "だいきぼもようがえ",
+      "surface": "大規模模様替",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "だせつ",
+      "surface": "打設",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "だぶりゅーぞう",
+      "surface": "W造",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "だんそせいかいせき",
+      "surface": "弾塑性解析",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "だんどりきん",
+      "surface": "段取り筋",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ちいきけいすう",
+      "surface": "地域係数",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ちかすいい",
+      "surface": "地下水位",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ちたいりょく",
+      "surface": "地耐力",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ちはんりょく",
+      "surface": "地反力",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ちゅうきゃくぶ",
+      "surface": "柱脚部",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ちゅうじょうかいりょう",
+      "surface": "柱状改良",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ちゅうせきそう",
+      "surface": "沖積層",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ちゅうとうぶ",
+      "surface": "柱頭部",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ちょうごうきょうど",
+      "surface": "調合強度",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ちょうはり",
+      "surface": "丁張り",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ちょくせつきそ",
+      "surface": "直接基礎",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ちょくつうかいだん",
+      "surface": "直通階段",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "つきあわせようせつ",
+      "surface": "突き合わせ溶接",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "つきあわせようせつ",
+      "surface": "突合せ溶接",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "つぎて",
+      "surface": "継ぎ手",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "つぎて",
+      "surface": "継手",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "つまばしら",
+      "surface": "妻柱",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "つみたてにーさ",
+      "surface": "つみたてNISA",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "つりきん",
+      "surface": "吊り筋",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ていちゃくばん",
+      "surface": "定着板",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ていちゃくばん",
+      "surface": "定着版",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "てきごうせいはんてい",
+      "surface": "適合性判定",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "てっきんかんかく",
+      "surface": "鉄筋間隔",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "てっきんこんくりーとぞう",
+      "surface": "鉄筋コンクリート造",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "てっこつぞう",
+      "surface": "鉄骨造",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "てんじょうだか",
+      "surface": "天井高",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "てんじょうぶせず",
+      "surface": "天井伏図",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "てんば",
+      "surface": "天端",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "とうすいけいすう",
+      "surface": "透水係数",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "とおしだいあふらむ",
+      "surface": "通しダイアフラム",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "とっきしようしょ",
+      "surface": "特記仕様書",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "とりあい",
+      "surface": "取り合い",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "とりあい",
+      "surface": "取合い",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "どうぶち",
+      "surface": "胴縁",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "どうぶちうけ",
+      "surface": "胴縁受け",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "どうろしゃせん",
+      "surface": "道路斜線",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "どくわーくす",
+      "surface": "DocuWorks",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ななめきん",
+      "surface": "斜め筋",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "にくあつ",
+      "surface": "肉厚",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "にだんきん",
+      "surface": "二段筋",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "にちえいきせい",
+      "surface": "日影規制",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "にーさ",
+      "surface": "NISA",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ぬのきそ",
+      "surface": "布基礎",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ねぎり",
+      "surface": "根切り",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ねじふしてっきん",
+      "surface": "ねじ節鉄筋",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ねだ",
+      "surface": "根太",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ねまきちゅうきゃく",
+      "surface": "根巻き柱脚",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ねんせいど",
+      "surface": "粘性土",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "のきげた",
+      "surface": "軒桁",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "のきだか",
+      "surface": "軒高",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "のじいた",
+      "surface": "野地板",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "のりめん",
+      "surface": "法面",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "はいきんけんさ",
+      "surface": "配筋検査",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "はいきんず",
+      "surface": "配筋図",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "はいりょく",
+      "surface": "配力",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "はいりょくきん",
+      "surface": "配力筋",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "はごいたぼると",
+      "surface": "羽子板ボルト",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "はしらがた",
+      "surface": "柱型",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "はしらはり",
+      "surface": "柱梁",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "はしらはりせつごうぶ",
+      "surface": "柱梁接合部",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "はばあつひ",
+      "surface": "幅厚比",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "はばどめきん",
+      "surface": "巾止め筋",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "はばどめきん",
+      "surface": "幅止め筋",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "はらおこし",
+      "surface": "腹起し",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "はらきん",
+      "surface": "腹筋",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "はりがた",
+      "surface": "梁型",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "はりせい",
+      "surface": "梁せい",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "はりせい",
+      "surface": "梁成",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "はりたんぶ",
+      "surface": "梁端部",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "はりま",
+      "surface": "張間",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "はりま",
+      "surface": "梁間",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "はりまほうこう",
+      "surface": "梁間方向",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ばしょうちぐい",
+      "surface": "場所打ち杭",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ばた",
+      "surface": "端太",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ばり",
+      "surface": "梁",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ひうち",
+      "surface": "火打ち",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ひっぱりきん",
+      "surface": "引張筋",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ひっぱりつよさ",
+      "surface": "引張強さ",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ひつようほゆうすいへいたいりょく",
+      "surface": "必要保有水平耐力",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ひびわれはば",
+      "surface": "ひび割れ幅",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ひょうじゅんかんにゅうしけん",
+      "surface": "標準貫入試験",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ひょうじゅんせんだんりょくけいすう",
+      "surface": "標準せん断力係数",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ひょうじゅんふっく",
+      "surface": "標準フック",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ひょうそうかいりょう",
+      "surface": "表層改良",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ひらこう",
+      "surface": "平鋼",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ぴーえいちしーぐい",
+      "surface": "PHC杭",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ふうりょくけいすう",
+      "surface": "風力係数",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ふきぬけ",
+      "surface": "吹き抜け",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ふきぬけ",
+      "surface": "吹抜け",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ふちゃくきょうど",
+      "surface": "付着強度",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ぶぶんとけこみようせつ",
+      "surface": "部分溶込み溶接",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "へいばんさいかしけん",
+      "surface": "平板載荷試験",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "へきりょう",
+      "surface": "壁量",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "べたきそ",
+      "surface": "べた基礎",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ほうてきごうかくにん",
+      "surface": "法適合確認",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ほごうざい",
+      "surface": "補剛材",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ほゆうすいへいたいりょくけいさん",
+      "surface": "保有水平耐力計算",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ぼうかくかく",
+      "surface": "防火区画",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "まくらきん",
+      "surface": "まくら筋",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "まさつぐい",
+      "surface": "摩擦杭",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ましうち",
+      "surface": "増打",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "まばしら",
+      "surface": "間柱",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "まめいた",
+      "surface": "豆板",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "まるこう",
+      "surface": "丸鋼",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "みずせめんとひ",
+      "surface": "水セメント比",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "みぞがたこう",
+      "surface": "溝形鋼",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "みつけめん",
+      "surface": "見付面",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "みつけめんせき",
+      "surface": "見付面積",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "めんしんそうち",
+      "surface": "免震装置",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "もや",
+      "surface": "母屋",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "もやうけ",
+      "surface": "母屋受け",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "もりど",
+      "surface": "盛土",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "やねぶせず",
+      "surface": "屋根伏図",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "やまがたこう",
+      "surface": "山形鋼",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "やまどめ",
+      "surface": "山留め",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "やりかた",
+      "surface": "遣り方",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "やんぐけいすう",
+      "surface": "ヤング係数",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ゆうげんようそほう",
+      "surface": "有限要素法",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ゆかぶせず",
+      "surface": "床伏図",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ようじゅう",
+      "surface": "揚重",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ようせきりつ",
+      "surface": "容積率",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ようせつせつごう",
+      "surface": "溶接接合",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "よこざくつ",
+      "surface": "横座屈",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "よこほごうざい",
+      "surface": "横補剛材",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "よすみふっく",
+      "surface": "四隅フック",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "よせきん",
+      "surface": "寄せ筋",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "よびきょうど",
+      "surface": "呼び強度",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "らーめんこうぞう",
+      "surface": "ラーメン構造",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "りっとる",
+      "surface": "ℓ",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "りれきげんすい",
+      "surface": "履歴減衰",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "りんちしゃせん",
+      "surface": "隣地斜線",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "れきそう",
+      "surface": "礫層",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "れっかちょうさ",
+      "surface": "劣化調査",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "れんぞくきそ",
+      "surface": "連続基礎",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ろしゅつちゅうきゃく",
+      "surface": "露出柱脚",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "わくばり",
+      "surface": "枠梁",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "えくすなー",
+      "surface": "Exner",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ぼいすばぶる",
+      "surface": "VoiceBubble",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ゔぉいすばぶる",
+      "surface": "VoiceBubble",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "おぶしでぃあん",
+      "surface": "Obsidian",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "ゆかあつ",
+      "surface": "床厚",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "いりずみ",
+      "surface": "入隅",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
+      "source": "preset"
+    },
+    {
+      "reading": "はりきん",
+      "surface": "梁筋",
+      "pos": "名詞",
+      "posIndex": 0,
+      "posScore": 1000,
+      "registeredAt": "2026-12-28T00:00:00Z",
       "source": "preset"
     }
   ]
