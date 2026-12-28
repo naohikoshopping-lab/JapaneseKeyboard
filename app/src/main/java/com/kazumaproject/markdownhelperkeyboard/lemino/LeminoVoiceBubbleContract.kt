@@ -24,9 +24,17 @@ object LeminoVoiceBubbleContract {
     const val EXTRA_RESULT_TEXT = "result_text"
     const val EXTRA_USED_ENGINE = "used_engine"
     const val EXTRA_FALLBACK_NOTICE = "fallback_notice"
+    const val EXTRA_STATE = "state"
+    const val EXTRA_ELAPSED_SEC = "elapsed_sec"
+    const val EXTRA_AMPLITUDE = "amplitude"
 
     const val MODE_VOICE = "voice"
+    const val MODE_VOICE_STATE = "voice_state"
     const val MODE_REWRITE = "rewrite"
+
+    const val STATE_IDLE = "idle"
+    const val STATE_RECORDING = "recording"
+    const val STATE_PROCESSING = "processing"
 
     const val MAX_BEFORE_CURSOR_CHARS = 300
 

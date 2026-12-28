@@ -34,6 +34,8 @@ class LeminoVoiceBubbleController(
     private val mainHandler = Handler(Looper.getMainLooper())
     private var receiverRegistered = false
     private var undoButtonView: TextView? = null
+    private var voiceBubbleIconView: LeminoVoiceBubbleIconView? = null
+    private var currentVoiceState = LeminoVoiceBubbleIconView.VisualState.IDLE
 
     private var pendingVoiceRequestId: String? = null
     private var pendingRewriteRequestId: String? = null
@@ -42,6 +44,10 @@ class LeminoVoiceBubbleController(
 
     private val clearUndoRunnable = Runnable {
         clearUndoState()
+    }
+
+    private val resetVoiceStateRunnable = Runnable {
+        updateVoiceIconState(LeminoVoiceBubbleIconView.VisualState.IDLE, 0, 0)
     }
 
     private val resultReceiver = object : BroadcastReceiver() {
@@ -71,14 +77,14 @@ class LeminoVoiceBubbleController(
         }
         undoButtonView = undoBtn
 
-        val micBtn = createChipButton(
-            label = "🎤",
-            bgColor = Color.TRANSPARENT,
-            textColor = Color.parseColor("#1F2937"),
-            contentDesc = "VoiceBubble 音声入力",
-        ).apply {
+        val micBtn = LeminoVoiceBubbleIconView(context).apply {
+            contentDescription = "VoiceBubble 音声入力"
+            isClickable = true
+            isFocusable = true
+            updateState(currentVoiceState)
             setOnClickListener { launchVoiceInput() }
         }
+        voiceBubbleIconView = micBtn
 
         val rewriteBtn = createChipButton(
             label = "✨",
@@ -90,7 +96,13 @@ class LeminoVoiceBubbleController(
         }
 
         container.addView(undoBtn, chipLayoutParams(endMarginDp = 4))
-        container.addView(micBtn, chipLayoutParams(endMarginDp = 2))
+        container.addView(
+            micBtn,
+            LinearLayout.LayoutParams(dp(30), dp(30)).apply {
+                gravity = Gravity.CENTER_VERTICAL
+                marginEnd = dp(4)
+            },
+        )
         container.addView(rewriteBtn, chipLayoutParams(endMarginDp = 4))
         updateUndoButtonVisibility()
     }
@@ -108,6 +120,7 @@ class LeminoVoiceBubbleController(
 
     fun detach() {
         mainHandler.removeCallbacks(clearUndoRunnable)
+        mainHandler.removeCallbacks(resetVoiceStateRunnable)
         if (receiverRegistered) {
             try {
                 context.unregisterReceiver(resultReceiver)
@@ -116,6 +129,7 @@ class LeminoVoiceBubbleController(
             receiverRegistered = false
         }
         undoButtonView = null
+        voiceBubbleIconView = null
     }
 
     private fun registerReceiverIfNeeded() {
@@ -202,10 +216,27 @@ class LeminoVoiceBubbleController(
     private fun handleVoiceBubbleResult(intent: Intent) {
         val mode = intent.getStringExtra(LeminoVoiceBubbleContract.EXTRA_MODE).orEmpty()
         val requestId = intent.getStringExtra(LeminoVoiceBubbleContract.EXTRA_REQUEST_ID).orEmpty()
+
+        if (mode == LeminoVoiceBubbleContract.MODE_VOICE_STATE) {
+            val stateStr = intent.getStringExtra(LeminoVoiceBubbleContract.EXTRA_STATE).orEmpty()
+            val elapsedSec = intent.getIntExtra(LeminoVoiceBubbleContract.EXTRA_ELAPSED_SEC, 0)
+            val amplitude = intent.getIntExtra(LeminoVoiceBubbleContract.EXTRA_AMPLITUDE, 0)
+            val next = when (stateStr) {
+                LeminoVoiceBubbleContract.STATE_RECORDING -> LeminoVoiceBubbleIconView.VisualState.RECORDING
+                LeminoVoiceBubbleContract.STATE_PROCESSING -> LeminoVoiceBubbleIconView.VisualState.PROCESSING
+                else -> LeminoVoiceBubbleIconView.VisualState.IDLE
+            }
+            updateVoiceIconState(next, elapsedSec, amplitude)
+            return
+        }
+
         val resultText = intent.getStringExtra(LeminoVoiceBubbleContract.EXTRA_RESULT_TEXT).orEmpty()
         if (resultText.isEmpty()) return
 
         val ic = inputConnectionProvider() ?: run {
+            if (mode == LeminoVoiceBubbleContract.MODE_VOICE) {
+                updateVoiceIconState(LeminoVoiceBubbleIconView.VisualState.IDLE, 0, 0)
+            }
             Toast.makeText(
                 context,
                 "入力欄へ反映できなかったためクリップボードに保存しました",
@@ -218,6 +249,7 @@ class LeminoVoiceBubbleController(
             LeminoVoiceBubbleContract.MODE_VOICE -> {
                 if (pendingVoiceRequestId != null && pendingVoiceRequestId != requestId) return
                 pendingVoiceRequestId = null
+                updateVoiceIconState(LeminoVoiceBubbleIconView.VisualState.IDLE, 0, 0)
                 ic.beginBatchEdit()
                 try {
                     ic.finishComposingText()
@@ -317,6 +349,26 @@ class LeminoVoiceBubbleController(
         updateUndoButtonVisibility()
     }
 
+    private fun updateVoiceIconState(
+        state: LeminoVoiceBubbleIconView.VisualState,
+        elapsedSec: Int,
+        amplitude: Int,
+    ) {
+        currentVoiceState = state
+        mainHandler.removeCallbacks(resetVoiceStateRunnable)
+        if (state != LeminoVoiceBubbleIconView.VisualState.IDLE) {
+            mainHandler.postDelayed(resetVoiceStateRunnable, VOICE_STATE_TIMEOUT_MS)
+        }
+        voiceBubbleIconView?.let { view ->
+            view.updateState(state, amplitude)
+            view.contentDescription = when (state) {
+                LeminoVoiceBubbleIconView.VisualState.RECORDING -> "VoiceBubble 録音中（${elapsedSec}秒・タップで停止）"
+                LeminoVoiceBubbleIconView.VisualState.PROCESSING -> "VoiceBubble 文字起こし中"
+                LeminoVoiceBubbleIconView.VisualState.IDLE -> "VoiceBubble 音声入力"
+            }
+        }
+    }
+
     private fun updateUndoButtonVisibility() {
         undoButtonView?.visibility = if (activeUndoSnapshot != null) View.VISIBLE else View.GONE
     }
@@ -367,5 +419,6 @@ class LeminoVoiceBubbleController(
     companion object {
         private const val TAG_ATTACHED = "lemino_voice_bubble_bar_attached"
         private const val UNDO_TTL_MS = 60_000L
+        private const val VOICE_STATE_TIMEOUT_MS = 90_000L
     }
 }
