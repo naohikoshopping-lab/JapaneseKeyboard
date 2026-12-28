@@ -34,6 +34,7 @@ class LeminoVoiceBubbleController(
     private val mainHandler = Handler(Looper.getMainLooper())
     private var receiverRegistered = false
     private var undoButtonView: TextView? = null
+    private var pastePendingButtonView: TextView? = null
     private var voiceBubbleIconView: LeminoVoiceBubbleIconView? = null
     private var currentVoiceState = LeminoVoiceBubbleIconView.VisualState.IDLE
 
@@ -41,9 +42,18 @@ class LeminoVoiceBubbleController(
     private var pendingRewriteRequestId: String? = null
     private var pendingRewriteTarget: LeminoVoiceBubbleContract.RewriteTarget? = null
     private var activeUndoSnapshot: LeminoVoiceBubbleContract.UndoSnapshot? = null
+    private var pendingInsert: LeminoVoiceBubbleContract.PendingInsert? = null
 
     private val clearUndoRunnable = Runnable {
         clearUndoState()
+    }
+
+    private val clearPendingInsertRunnable = Runnable {
+        clearPendingInsert()
+    }
+
+    private val autoCommitPendingRunnable = Runnable {
+        tryCommitPendingInsert(fromAutoResume = true)
     }
 
     private val resetVoiceStateRunnable = Runnable {
@@ -65,6 +75,17 @@ class LeminoVoiceBubbleController(
         }
         container.removeAllViews()
         container.tag = TAG_ATTACHED
+
+        val pasteBtn = createChipButton(
+            label = "📋 貼り付け",
+            bgColor = Color.parseColor("#DBEAFE"),
+            textColor = Color.parseColor("#1E40AF"),
+            contentDesc = "未反映の音声入力結果を貼り付ける",
+        ).apply {
+            visibility = View.GONE
+            setOnClickListener { tryCommitPendingInsert(fromAutoResume = false) }
+        }
+        pastePendingButtonView = pasteBtn
 
         val undoBtn = createChipButton(
             label = "↩ 戻す",
@@ -95,6 +116,7 @@ class LeminoVoiceBubbleController(
             setOnClickListener { launchTextRewrite() }
         }
 
+        container.addView(pasteBtn, chipLayoutParams(endMarginDp = 4))
         container.addView(undoBtn, chipLayoutParams(endMarginDp = 4))
         container.addView(
             micBtn,
@@ -105,21 +127,33 @@ class LeminoVoiceBubbleController(
         )
         container.addView(rewriteBtn, chipLayoutParams(endMarginDp = 4))
         updateUndoButtonVisibility()
+        updatePastePendingButtonVisibility()
     }
 
     fun onStartInputView() {
         registerReceiverIfNeeded()
+        val now = SystemClock.elapsedRealtime()
         // 古くなった Undo 状態は期限切れなら消す
         val snap = activeUndoSnapshot
-        if (snap != null && SystemClock.elapsedRealtime() - snap.createdAtMs > UNDO_TTL_MS) {
+        if (snap != null && now - snap.createdAtMs > UNDO_TTL_MS) {
             clearUndoState()
         } else {
             updateUndoButtonVisibility()
+        }
+        // フォーカス外れ等で保留中の音声入力があれば、入力欄復帰時に自動反映を試す
+        if (LeminoVoiceBubbleContract.isPendingInsertValid(pendingInsert, now, PENDING_INSERT_TTL_MS)) {
+            updatePastePendingButtonVisibility()
+            mainHandler.removeCallbacks(autoCommitPendingRunnable)
+            mainHandler.postDelayed(autoCommitPendingRunnable, AUTO_COMMIT_RESUME_DELAY_MS)
+        } else if (pendingInsert != null) {
+            clearPendingInsert()
         }
     }
 
     fun detach() {
         mainHandler.removeCallbacks(clearUndoRunnable)
+        mainHandler.removeCallbacks(clearPendingInsertRunnable)
+        mainHandler.removeCallbacks(autoCommitPendingRunnable)
         mainHandler.removeCallbacks(resetVoiceStateRunnable)
         if (receiverRegistered) {
             try {
@@ -129,6 +163,7 @@ class LeminoVoiceBubbleController(
             receiverRegistered = false
         }
         undoButtonView = null
+        pastePendingButtonView = null
         voiceBubbleIconView = null
     }
 
@@ -235,13 +270,17 @@ class LeminoVoiceBubbleController(
 
         val ic = inputConnectionProvider() ?: run {
             if (mode == LeminoVoiceBubbleContract.MODE_VOICE) {
+                if (pendingVoiceRequestId != null && pendingVoiceRequestId != requestId) return
+                pendingVoiceRequestId = null
                 updateVoiceIconState(LeminoVoiceBubbleIconView.VisualState.IDLE, 0, 0)
+                savePendingInsert(resultText)
+            } else {
+                Toast.makeText(
+                    context,
+                    "入力欄へ反映できなかったためクリップボードに保存しました",
+                    Toast.LENGTH_SHORT,
+                ).show()
             }
-            Toast.makeText(
-                context,
-                "入力欄へ反映できなかったためクリップボードに保存しました",
-                Toast.LENGTH_SHORT,
-            ).show()
             return
         }
 
@@ -250,12 +289,11 @@ class LeminoVoiceBubbleController(
                 if (pendingVoiceRequestId != null && pendingVoiceRequestId != requestId) return
                 pendingVoiceRequestId = null
                 updateVoiceIconState(LeminoVoiceBubbleIconView.VisualState.IDLE, 0, 0)
-                ic.beginBatchEdit()
-                try {
-                    ic.finishComposingText()
-                    ic.commitText(resultText, 1)
-                } finally {
-                    ic.endBatchEdit()
+                val committed = commitTextSafely(ic, resultText)
+                if (committed) {
+                    clearPendingInsert()
+                } else {
+                    savePendingInsert(resultText)
                 }
             }
 
@@ -369,6 +407,70 @@ class LeminoVoiceBubbleController(
         }
     }
 
+    private fun commitTextSafely(ic: InputConnection, text: String): Boolean {
+        return try {
+            ic.beginBatchEdit()
+            try {
+                ic.finishComposingText()
+                ic.commitText(text, 1)
+            } finally {
+                ic.endBatchEdit()
+            }
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    private fun savePendingInsert(text: String) {
+        pendingInsert = LeminoVoiceBubbleContract.PendingInsert(
+            text = text,
+            createdAtMs = SystemClock.elapsedRealtime(),
+        )
+        mainHandler.removeCallbacks(clearPendingInsertRunnable)
+        mainHandler.postDelayed(clearPendingInsertRunnable, PENDING_INSERT_TTL_MS)
+        updatePastePendingButtonVisibility()
+        Toast.makeText(
+            context,
+            "入力欄に戻ると自動入力します（「📋 貼り付け」も使えます）",
+            Toast.LENGTH_LONG,
+        ).show()
+    }
+
+    private fun tryCommitPendingInsert(fromAutoResume: Boolean) {
+        val pending = pendingInsert ?: return
+        val now = SystemClock.elapsedRealtime()
+        if (!LeminoVoiceBubbleContract.isPendingInsertValid(pending, now, PENDING_INSERT_TTL_MS)) {
+            clearPendingInsert()
+            return
+        }
+        val ic = inputConnectionProvider()
+        if (ic == null) {
+            if (!fromAutoResume) {
+                Toast.makeText(context, "入力欄をタップしてからもう一度押してください", Toast.LENGTH_SHORT).show()
+            }
+            return
+        }
+        if (commitTextSafely(ic, pending.text)) {
+            clearPendingInsert()
+            if (fromAutoResume) {
+                Toast.makeText(context, "音声入力を反映しました", Toast.LENGTH_SHORT).show()
+            }
+        } else if (!fromAutoResume) {
+            Toast.makeText(context, "入力欄をタップしてからもう一度押してください", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun clearPendingInsert() {
+        mainHandler.removeCallbacks(clearPendingInsertRunnable)
+        mainHandler.removeCallbacks(autoCommitPendingRunnable)
+        pendingInsert = null
+        updatePastePendingButtonVisibility()
+    }
+
+    private fun updatePastePendingButtonVisibility() {
+        pastePendingButtonView?.visibility = if (pendingInsert != null) View.VISIBLE else View.GONE
+    }
+
     private fun updateUndoButtonVisibility() {
         undoButtonView?.visibility = if (activeUndoSnapshot != null) View.VISIBLE else View.GONE
     }
@@ -419,6 +521,8 @@ class LeminoVoiceBubbleController(
     companion object {
         private const val TAG_ATTACHED = "lemino_voice_bubble_bar_attached"
         private const val UNDO_TTL_MS = 60_000L
+        private const val PENDING_INSERT_TTL_MS = LeminoVoiceBubbleContract.DEFAULT_PENDING_INSERT_TTL_MS
+        private const val AUTO_COMMIT_RESUME_DELAY_MS = 120L
         private const val VOICE_STATE_TIMEOUT_MS = 90_000L
     }
 }

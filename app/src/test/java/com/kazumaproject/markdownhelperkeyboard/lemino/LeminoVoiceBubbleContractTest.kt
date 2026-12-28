@@ -55,4 +55,24 @@ class LeminoVoiceBubbleContractTest {
         assertFalse(LeminoVoiceBubbleContract.canReplaceBeforeCursor("あいうえか", "あいうえお"))
         assertFalse(LeminoVoiceBubbleContract.canReplaceBeforeCursor(null, "あいうえお"))
     }
+
+    @Test
+    fun `保留テキストは有効期限内かつ非空のときだけ有効になる`() {
+        val pending = LeminoVoiceBubbleContract.PendingInsert(
+            text = "音声入力テスト",
+            createdAtMs = 1_000L,
+        )
+        assertTrue(LeminoVoiceBubbleContract.isPendingInsertValid(pending, nowMs = 1_000L, ttlMs = 30_000L))
+        assertTrue(LeminoVoiceBubbleContract.isPendingInsertValid(pending, nowMs = 31_000L, ttlMs = 30_000L))
+        assertFalse(LeminoVoiceBubbleContract.isPendingInsertValid(pending, nowMs = 31_001L, ttlMs = 30_000L))
+        assertFalse(LeminoVoiceBubbleContract.isPendingInsertValid(pending, nowMs = 999L, ttlMs = 30_000L))
+        assertFalse(LeminoVoiceBubbleContract.isPendingInsertValid(null, nowMs = 1_000L, ttlMs = 30_000L))
+        assertFalse(
+            LeminoVoiceBubbleContract.isPendingInsertValid(
+                LeminoVoiceBubbleContract.PendingInsert("", 1_000L),
+                nowMs = 1_000L,
+                ttlMs = 30_000L,
+            ),
+        )
+    }
 }

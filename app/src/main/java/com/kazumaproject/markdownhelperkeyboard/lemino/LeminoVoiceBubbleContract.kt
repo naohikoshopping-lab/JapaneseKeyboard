@@ -49,6 +49,26 @@ object LeminoVoiceBubbleContract {
         val createdAtMs: Long,
     )
 
+    data class PendingInsert(
+        val text: String,
+        val createdAtMs: Long,
+    )
+
+    const val DEFAULT_PENDING_INSERT_TTL_MS = 30_000L
+
+    /**
+     * フォーカス外れ等で保留した音声入力テキストがまだ有効期限内かを判定する。
+     */
+    fun isPendingInsertValid(
+        pending: PendingInsert?,
+        nowMs: Long,
+        ttlMs: Long = DEFAULT_PENDING_INSERT_TTL_MS,
+    ): Boolean {
+        if (pending == null || pending.text.isEmpty()) return false
+        val elapsed = nowMs - pending.createdAtMs
+        return elapsed in 0..ttlMs
+    }
+
     /**
      * 選択中テキストがあればそれを最優先し、未選択時はカーソル直前の文を抽出する。
      */

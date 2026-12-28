@@ -2004,12 +2004,12 @@ def configuredNazunaModelPath = providers.gradleProperty("nazunaModelPath")
 def nazunaModelUrl = providers.gradleProperty("nazunaModelUrl")
         .orElse(nazunaLocalProps.getProperty("nazunaModelUrl")
                 ?: System.getenv("NAZUNA_MODEL_URL")
-                ?: "https://huggingface.co/KazumaNaka/nazuna/resolve/main/gguf/nazuna-xsmall-q4_k_m.gguf")
+                ?: "https://huggingface.co/KazumaNaka/nazuna/resolve/main/gguf/nazuna-xsmall-q8_0.gguf")
         .get()
 def nazunaModelSha256 = providers.gradleProperty("nazunaModelSha256")
         .orElse(nazunaLocalProps.getProperty("nazunaModelSha256")
                 ?: System.getenv("NAZUNA_MODEL_SHA256")
-                ?: "7d0402f19eb824539d49b915a85145c5940190323a38aeaacc0dbb13d440e74b")
+                ?: "0293eaca4ee997496363590c864ec3561d55bff75de8c725f5c34e186c5caa64")
         .get()
 def nazunaModelCacheDir = providers.gradleProperty("nazunaModelCacheDir")
         .orElse(nazunaLocalProps.getProperty("nazunaModelCacheDir")
@@ -2018,17 +2018,17 @@ def nazunaModelCacheDir = providers.gradleProperty("nazunaModelCacheDir")
         .get()
 def nazunaModelCandidates = [
         configuredNazunaModelPath ? new File(configuredNazunaModelPath) : null,
-        new File(System.getProperty("user.home"), "JapaneseReranker/artifacts/gguf/nazuna-xsmall-q4_k_m.gguf"),
-        new File(nazunaModelCacheDir, "nazuna-xsmall-q4_k_m.gguf"),
+        new File(System.getProperty("user.home"), "JapaneseReranker/artifacts/gguf/nazuna-xsmall-q8_0.gguf"),
+        new File(nazunaModelCacheDir, "nazuna-xsmall-q8_0.gguf"),
 ].findAll { it != null }
 def nazunaOutputDir = layout.buildDirectory.dir("generated/assets/nazunaModel/full/nazuna")
 
 def prepareNazunaModel = tasks.register("prepareNazunaModel") {
     group = "nazuna"
-    description = "Packages nazuna-xsmall-q4_k_m.gguf into Full edition APK assets (auto-downloads from Hugging Face with SHA-256 verification; excluded from Lite)."
-    def outFile = nazunaOutputDir.map { it.file("nazuna-xsmall-q4_k_m.gguf").asFile }.get()
+    description = "Packages nazuna-xsmall-q8_0.gguf into Full edition APK assets (auto-downloads from Hugging Face with SHA-256 verification; excluded from Lite)."
+    def outFile = nazunaOutputDir.map { it.file("nazuna-xsmall-q8_0.gguf").asFile }.get()
     def outDir = nazunaOutputDir.get().asFile
-    def cacheFile = new File(nazunaModelCacheDir, "nazuna-xsmall-q4_k_m.gguf")
+    def cacheFile = new File(nazunaModelCacheDir, "nazuna-xsmall-q8_0.gguf")
     def candidatePaths = nazunaModelCandidates.collect { it.absolutePath }
     def downloadUrl = nazunaModelUrl
     def expectedSha256 = nazunaModelSha256
@@ -2054,7 +2054,7 @@ def prepareNazunaModel = tasks.register("prepareNazunaModel") {
         File sourceFile = candidatePaths.collect { new File(it) }.find { it.isFile() && it.length() > 0L }
         if (sourceFile == null) {
             cacheFile.parentFile.mkdirs()
-            def tmp = new File(cacheFile.parentFile, "nazuna-xsmall-q4_k_m.gguf.tmp")
+            def tmp = new File(cacheFile.parentFile, "nazuna-xsmall-q8_0.gguf.tmp")
             logger.lifecycle("prepareNazunaModel: downloading {} -> {}", downloadUrl, cacheFile.absolutePath)
             def conn = new URL(downloadUrl).openConnection()
             conn.setInstanceFollowRedirects(true)

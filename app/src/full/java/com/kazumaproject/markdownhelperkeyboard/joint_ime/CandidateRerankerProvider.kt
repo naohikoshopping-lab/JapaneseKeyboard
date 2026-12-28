@@ -50,7 +50,7 @@ object CandidateRerankerProvider {
     const val MODEL_NAME: String = "Nazuna"
     const val MODEL_SUBDIR: String = "nazuna"
     const val LEGACY_MODEL_SUBDIR: String = "ime_reranker"
-    const val TARGET_GGUF_FILENAME: String = "nazuna-xsmall-q4_k_m.gguf"
+    const val TARGET_GGUF_FILENAME: String = "nazuna-xsmall-q8_0.gguf"
     const val BUNDLED_ASSET_PATH: String = "$MODEL_SUBDIR/$TARGET_GGUF_FILENAME"
     private const val PREF_CUSTOM_MODEL_PATH: String = "nazuna_custom_model_path_preference"
     private const val PREF_CUSTOM_MODEL_NAME: String = "nazuna_custom_model_name_preference"

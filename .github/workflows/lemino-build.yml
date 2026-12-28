@@ -77,7 +77,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .nazuna-model-cache
-          key: ${{ runner.os }}-nazuna-model-v1-7d0402f19eb824539d49b915a85145c5940190323a38aeaacc0dbb13d440e74b-nazuna-xsmall-q4_k_m.gguf
+          key: ${{ runner.os }}-nazuna-model-v2-0293eaca4ee997496363590c864ec3561d55bff75de8c725f5c34e186c5caa64-nazuna-xsmall-q8_0.gguf
 
       - name: Keystore を復元して署名設定を作成
         env:
@@ -184,12 +184,12 @@ jobs:
           apk_path = sys.argv[1]
           with zipfile.ZipFile(apk_path, 'r') as z:
               names = set(z.namelist())
-              gguf = 'assets/nazuna/nazuna-xsmall-q4_k_m.gguf'
+              gguf = 'assets/nazuna/nazuna-xsmall-q8_0.gguf'
               ai_so = 'lib/arm64-v8a/libkeyboard_ai.so'
               assert gguf in names, f'同梱モデルが見つかりません: {gguf}'
               assert ai_so in names, f'ネイティブAIライブラリが見つかりません: {ai_so}'
               gguf_size = z.getinfo(gguf).file_size
-              assert gguf_size > 10_000_000, f'モデルサイズが想定より小さすぎます: {gguf_size} bytes'
+              assert gguf_size > 30_000_000, f'モデルサイズが想定より小さすぎます: {gguf_size} bytes'
               print(f'VERIFIED_OK: {apk_path} | nazuna={gguf_size / (1024 * 1024):.1f} MiB | {ai_so} present')
           PY
 
