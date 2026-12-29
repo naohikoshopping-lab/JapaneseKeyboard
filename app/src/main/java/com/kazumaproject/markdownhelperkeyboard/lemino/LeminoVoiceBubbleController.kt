@@ -34,6 +34,7 @@ class LeminoVoiceBubbleController(
     private val inputConnectionProvider: () -> InputConnection?,
     private val coroutineScope: CoroutineScope? = null,
     private val kirinkiReconverter: (suspend (rawText: String, leftContext: String) -> String)? = null,
+    private val enableKirinkiAutoReconvert: Boolean = false,
 ) {
     private val mainHandler = Handler(Looper.getMainLooper())
     private var receiverRegistered = false
@@ -329,7 +330,9 @@ class LeminoVoiceBubbleController(
             val usedEngine = intent.getStringExtra(LeminoVoiceBubbleContract.EXTRA_USED_ENGINE).orEmpty()
             val reconverter = kirinkiReconverter
             val scope = coroutineScope
-            if (usedEngine == LeminoVoiceBubbleContract.ENGINE_KIRINKI && reconverter != null && scope != null) {
+            // Kirinki 出力の自動読み戻し再変換は日常語誤爆（柱頭情勢・ハラキン等）を防ぐため既定 OFF とし、
+            // VoiceBubble からの結果をそのまま入力欄へ反映する。
+            if (enableKirinkiAutoReconvert && usedEngine == LeminoVoiceBubbleContract.ENGINE_KIRINKI && reconverter != null && scope != null) {
                 updateVoiceIconState(LeminoVoiceBubbleIconView.VisualState.PROCESSING, 0, 0)
                 val leftContext = try {
                     inputConnectionProvider()?.getTextBeforeCursor(32, 0)?.toString().orEmpty()
