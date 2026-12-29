@@ -464,6 +464,7 @@ import com.kazumaproject.markdownhelperkeyboard.mushroom.MushroomTarget
 import com.kazumaproject.markdownhelperkeyboard.lemino.LeminoAutoDictionaryCoordinator
 import com.kazumaproject.markdownhelperkeyboard.lemino.LeminoPresetDictionarySeeder
 import com.kazumaproject.markdownhelperkeyboard.lemino.LeminoVoiceBubbleController
+import com.kazumaproject.markdownhelperkeyboard.lemino.LeminoVoiceKanjiReconverter
 import com.kazumaproject.markdownhelperkeyboard.repository.UserDictionaryRepository
 import com.kazumaproject.markdownhelperkeyboard.repository.UserTemplateRepository
 import com.kazumaproject.markdownhelperkeyboard.repository.TextMacroRepository
@@ -731,8 +732,27 @@ class IMEService : InputMethodService(), LifecycleOwner, InputConnection,
     @Inject
     lateinit var leminoAutoDictionaryCoordinator: LeminoAutoDictionaryCoordinator
 
+    private val leminoVoiceKanjiReconverter by lazy {
+        LeminoVoiceKanjiReconverter(
+            engineProvider = { runCatching { kanaKanjiEngineReady.await() }.getOrNull() },
+            userDictionaryRepositoryProvider = { if (::userDictionaryRepository.isInitialized) userDictionaryRepository else null },
+            learnRepositoryProvider = { learnedRepositoryForSuggestion() },
+            enabledCategoriesProvider = { enabledDictionaryCategories },
+            candidateRerankerProvider = { candidateReranker },
+            isNazunaEnabledProvider = { isNazunaRerankerActive() },
+            conversionDispatcher = kanaKanjiConversionDispatcher,
+        )
+    }
+
     private val leminoVoiceBubbleController by lazy {
-        LeminoVoiceBubbleController(this) { currentInputConnection }
+        LeminoVoiceBubbleController(
+            context = this,
+            inputConnectionProvider = { currentInputConnection },
+            coroutineScope = scope,
+            kirinkiReconverter = { rawText, leftContext ->
+                leminoVoiceKanjiReconverter.reconvert(rawText, leftContext)
+            },
+        )
     }
 
     @Inject

@@ -19,6 +19,8 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
 import java.util.UUID
 
 /**
@@ -30,6 +32,8 @@ import java.util.UUID
 class LeminoVoiceBubbleController(
     private val context: Context,
     private val inputConnectionProvider: () -> InputConnection?,
+    private val coroutineScope: CoroutineScope? = null,
+    private val kirinkiReconverter: (suspend (rawText: String, leftContext: String) -> String)? = null,
 ) {
     private val mainHandler = Handler(Looper.getMainLooper())
     private var receiverRegistered = false
@@ -58,6 +62,15 @@ class LeminoVoiceBubbleController(
 
     private val resetVoiceStateRunnable = Runnable {
         updateVoiceIconState(LeminoVoiceBubbleIconView.VisualState.IDLE, 0, 0)
+    }
+
+    private var pendingStopFallbackIntent: Intent? = null
+    private val stopFallbackRunnable = Runnable {
+        val fallbackIntent = pendingStopFallbackIntent ?: return@Runnable
+        pendingStopFallbackIntent = null
+        if (currentVoiceState == LeminoVoiceBubbleIconView.VisualState.RECORDING) {
+            startBridgeActivity(fallbackIntent)
+        }
     }
 
     private val resultReceiver = object : BroadcastReceiver() {
@@ -155,6 +168,8 @@ class LeminoVoiceBubbleController(
         mainHandler.removeCallbacks(clearPendingInsertRunnable)
         mainHandler.removeCallbacks(autoCommitPendingRunnable)
         mainHandler.removeCallbacks(resetVoiceStateRunnable)
+        mainHandler.removeCallbacks(stopFallbackRunnable)
+        pendingStopFallbackIntent = null
         if (receiverRegistered) {
             try {
                 context.unregisterReceiver(resultReceiver)
@@ -180,6 +195,39 @@ class LeminoVoiceBubbleController(
     }
 
     private fun launchVoiceInput() {
+        if (currentVoiceState == LeminoVoiceBubbleIconView.VisualState.RECORDING) {
+            // 録音中の2回目タップは新しい UUID で上書きせず、既存 requestId を維持する
+            val activeRequestId = pendingVoiceRequestId?.takeIf { it.isNotBlank() }
+                ?: UUID.randomUUID().toString().also { pendingVoiceRequestId = it }
+
+            // Obsidian 等の WebView フォーカスを外さないよう Broadcast で停止する
+            val stopBroadcast = Intent(LeminoVoiceBubbleContract.ACTION_IME_VOICE_CONTROL).apply {
+                setPackage(LeminoVoiceBubbleContract.VOICE_BUBBLE_PACKAGE)
+                putExtra(LeminoVoiceBubbleContract.EXTRA_CONTROL_COMMAND, LeminoVoiceBubbleContract.CMD_STOP)
+                putExtra(LeminoVoiceBubbleContract.EXTRA_REQUEST_ID, activeRequestId)
+                putExtra(LeminoVoiceBubbleContract.EXTRA_REPLY_PACKAGE, LeminoVoiceBubbleContract.REPLY_PACKAGE)
+                putExtra(LeminoVoiceBubbleContract.EXTRA_REPLY_ACTION, LeminoVoiceBubbleContract.REPLY_ACTION)
+            }
+            // 万一 Broadcast が届かなかった場合のみ 1 秒後に Activity 経由でフォールバック停止する
+            pendingStopFallbackIntent = Intent(LeminoVoiceBubbleContract.ACTION_IME_VOICE_INPUT).apply {
+                setPackage(LeminoVoiceBubbleContract.VOICE_BUBBLE_PACKAGE)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
+                putExtra(LeminoVoiceBubbleContract.EXTRA_REQUEST_ID, activeRequestId)
+                putExtra(LeminoVoiceBubbleContract.EXTRA_REPLY_PACKAGE, LeminoVoiceBubbleContract.REPLY_PACKAGE)
+                putExtra(LeminoVoiceBubbleContract.EXTRA_REPLY_ACTION, LeminoVoiceBubbleContract.REPLY_ACTION)
+            }
+            mainHandler.removeCallbacks(stopFallbackRunnable)
+            mainHandler.postDelayed(stopFallbackRunnable, STOP_BROADCAST_FALLBACK_MS)
+            try {
+                context.sendBroadcast(stopBroadcast)
+            } catch (_: Exception) {
+                mainHandler.removeCallbacks(stopFallbackRunnable)
+                pendingStopFallbackIntent?.let { startBridgeActivity(it) }
+                pendingStopFallbackIntent = null
+            }
+            return
+        }
+
         val requestId = UUID.randomUUID().toString()
         pendingVoiceRequestId = requestId
         val intent = Intent(LeminoVoiceBubbleContract.ACTION_IME_VOICE_INPUT).apply {
@@ -261,6 +309,10 @@ class LeminoVoiceBubbleController(
                 LeminoVoiceBubbleContract.STATE_PROCESSING -> LeminoVoiceBubbleIconView.VisualState.PROCESSING
                 else -> LeminoVoiceBubbleIconView.VisualState.IDLE
             }
+            if (next != LeminoVoiceBubbleIconView.VisualState.RECORDING) {
+                mainHandler.removeCallbacks(stopFallbackRunnable)
+                pendingStopFallbackIntent = null
+            }
             updateVoiceIconState(next, elapsedSec, amplitude)
             return
         }
@@ -268,35 +320,46 @@ class LeminoVoiceBubbleController(
         val resultText = intent.getStringExtra(LeminoVoiceBubbleContract.EXTRA_RESULT_TEXT).orEmpty()
         if (resultText.isEmpty()) return
 
-        val ic = inputConnectionProvider() ?: run {
-            if (mode == LeminoVoiceBubbleContract.MODE_VOICE) {
-                if (pendingVoiceRequestId != null && pendingVoiceRequestId != requestId) return
-                pendingVoiceRequestId = null
-                updateVoiceIconState(LeminoVoiceBubbleIconView.VisualState.IDLE, 0, 0)
-                savePendingInsert(resultText)
-            } else {
-                Toast.makeText(
-                    context,
-                    "入力欄へ反映できなかったためクリップボードに保存しました",
-                    Toast.LENGTH_SHORT,
-                ).show()
+        if (mode == LeminoVoiceBubbleContract.MODE_VOICE) {
+            if (!LeminoVoiceBubbleContract.shouldAcceptVoiceResult(pendingVoiceRequestId, requestId)) return
+            mainHandler.removeCallbacks(stopFallbackRunnable)
+            pendingStopFallbackIntent = null
+            pendingVoiceRequestId = null
+
+            val usedEngine = intent.getStringExtra(LeminoVoiceBubbleContract.EXTRA_USED_ENGINE).orEmpty()
+            val reconverter = kirinkiReconverter
+            val scope = coroutineScope
+            if (usedEngine == LeminoVoiceBubbleContract.ENGINE_KIRINKI && reconverter != null && scope != null) {
+                updateVoiceIconState(LeminoVoiceBubbleIconView.VisualState.PROCESSING, 0, 0)
+                val leftContext = try {
+                    inputConnectionProvider()?.getTextBeforeCursor(32, 0)?.toString().orEmpty()
+                } catch (_: Exception) {
+                    ""
+                }
+                scope.launch {
+                    val finalText = runCatching { reconverter(resultText, leftContext) }.getOrDefault(resultText)
+                    updateVoiceIconState(LeminoVoiceBubbleIconView.VisualState.IDLE, 0, 0)
+                    val originalForUndo = if (finalText != resultText) resultText else null
+                    commitVoiceResult(finalText, originalForUndo)
+                }
+                return
             }
+
+            updateVoiceIconState(LeminoVoiceBubbleIconView.VisualState.IDLE, 0, 0)
+            commitVoiceResult(resultText, originalBeforeReconvert = null)
+            return
+        }
+
+        val ic = inputConnectionProvider() ?: run {
+            Toast.makeText(
+                context,
+                "入力欄へ反映できなかったためクリップボードに保存しました",
+                Toast.LENGTH_SHORT,
+            ).show()
             return
         }
 
         when (mode) {
-            LeminoVoiceBubbleContract.MODE_VOICE -> {
-                if (pendingVoiceRequestId != null && pendingVoiceRequestId != requestId) return
-                pendingVoiceRequestId = null
-                updateVoiceIconState(LeminoVoiceBubbleIconView.VisualState.IDLE, 0, 0)
-                val committed = commitTextSafely(ic, resultText)
-                if (committed) {
-                    clearPendingInsert()
-                } else {
-                    savePendingInsert(resultText)
-                }
-            }
-
             LeminoVoiceBubbleContract.MODE_REWRITE -> {
                 if (pendingRewriteRequestId == null || pendingRewriteRequestId != requestId) return
                 val target = pendingRewriteTarget
@@ -331,6 +394,38 @@ class LeminoVoiceBubbleController(
                     ic.endBatchEdit()
                 }
             }
+        }
+    }
+
+    private fun commitVoiceResult(
+        resultText: String,
+        originalBeforeReconvert: String?,
+    ) {
+        val ic = inputConnectionProvider()
+        if (ic == null) {
+            savePendingInsert(resultText)
+            return
+        }
+        val committed = commitTextSafely(ic, resultText)
+        if (committed) {
+            clearPendingInsert()
+            if (originalBeforeReconvert != null && originalBeforeReconvert != resultText) {
+                activeUndoSnapshot = LeminoVoiceBubbleContract.UndoSnapshot(
+                    originalText = originalBeforeReconvert,
+                    replacedText = resultText,
+                    createdAtMs = SystemClock.elapsedRealtime(),
+                )
+                mainHandler.removeCallbacks(clearUndoRunnable)
+                mainHandler.postDelayed(clearUndoRunnable, UNDO_TTL_MS)
+                updateUndoButtonVisibility()
+                Toast.makeText(
+                    context,
+                    "オフライン変換を反映しました（「↩ 戻す」で元の文へ戻せます）",
+                    Toast.LENGTH_SHORT,
+                ).show()
+            }
+        } else {
+            savePendingInsert(resultText)
         }
     }
 
@@ -524,5 +619,6 @@ class LeminoVoiceBubbleController(
         private const val PENDING_INSERT_TTL_MS = LeminoVoiceBubbleContract.DEFAULT_PENDING_INSERT_TTL_MS
         private const val AUTO_COMMIT_RESUME_DELAY_MS = 120L
         private const val VOICE_STATE_TIMEOUT_MS = 90_000L
+        private const val STOP_BROADCAST_FALLBACK_MS = 1_000L
     }
 }

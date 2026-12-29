@@ -12,7 +12,12 @@ object LeminoVoiceBubbleContract {
     const val REPLY_ACTION = "com.lemino.ime.action.VOICE_BUBBLE_RESULT"
 
     const val ACTION_IME_VOICE_INPUT = "com.voicebubble.app.action.IME_VOICE_INPUT"
+    const val ACTION_IME_VOICE_CONTROL = "com.voicebubble.app.action.IME_VOICE_CONTROL"
     const val ACTION_IME_TEXT_REWRITE = "com.voicebubble.app.action.IME_TEXT_REWRITE"
+
+    const val EXTRA_CONTROL_COMMAND = "control_command"
+    const val CMD_STOP = "stop"
+    const val ENGINE_KIRINKI = "kirinki"
 
     const val EXTRA_REQUEST_ID = "request_id"
     const val EXTRA_REPLY_PACKAGE = "reply_package"
@@ -55,6 +60,16 @@ object LeminoVoiceBubbleContract {
     )
 
     const val DEFAULT_PENDING_INSERT_TTL_MS = 30_000L
+
+    /**
+     * 音声入力結果の request_id を照合する。
+     * 待機中 ID 未設定時や送信側 ID が空の旧バージョン互換時は許容し、両方ある場合のみ一致を要求する。
+     */
+    fun shouldAcceptVoiceResult(pendingRequestId: String?, incomingRequestId: String): Boolean {
+        if (pendingRequestId.isNullOrBlank()) return true
+        if (incomingRequestId.isBlank()) return true
+        return pendingRequestId == incomingRequestId
+    }
 
     /**
      * フォーカス外れ等で保留した音声入力テキストがまだ有効期限内かを判定する。
